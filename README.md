@@ -6,6 +6,8 @@ tipografía Fira Sans.
 
 ![Banner Aqua Campanis](brand/png/banner-1600x500.png)
 
+**Web del proyecto:** <https://aquea-marin.github.io/aqua-campanis/>
+
 ## Qué hay aquí
 
 ```text
