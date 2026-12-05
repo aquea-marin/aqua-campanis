@@ -35,7 +35,7 @@ web/
 ## Qué incluye
 
 - **Hero** con canvas de estrellas, burbujas y tres capas de olas.
-- **Proyectos**: Aqua Drift, Aqua Fetch, Aqua Wave y Browser Lab.
+- **Proyectos**: Aqua Drift, Aqua Fetch, Aqua Wave, Browser Lab y Aqua Nodes.
 - **Marca**: banner, emblema, lockup, social, paleta copiable y tipografía.
 - **Estudio**: proceso en tres pasos y cita/manifiesto.
 - **Descarga**: ZIP de marca y enlace a GitHub.
