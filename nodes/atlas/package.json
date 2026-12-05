@@ -1,0 +1,20 @@
+{
+  "name": "@aqua/atlas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Grafo SVG de dependencias entre los nodos de Aqua Campanis",
+  "type": "module",
+  "bin": {
+    "aqua-atlas": "./bin/atlas.js"
+  },
+  "dependencies": {
+    "@aqua/core": "0.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "beacon",
+  "name": "Beacon",
+  "version": "0.1.0",
+  "summary": "Panel local en vivo con nodos, identidad, bloqueo y auditoría.",
+  "kind": "service",
+  "admin": false,
+  "entry": "bin/beacon.js",
+  "runtime": "node",
+  "deps": ["core"],
+  "tags": ["http", "dashboard", "sse"],
+  "hidden": false
+}

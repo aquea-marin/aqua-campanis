@@ -1,0 +1,13 @@
+{
+  "id": "arcade",
+  "name": "Arcade",
+  "version": "0.1.0",
+  "summary": "Compila y lanza Aqua Drift mostrando si el modo es usuario o admin real.",
+  "kind": "runner",
+  "admin": false,
+  "entry": "bin/arcade.js",
+  "runtime": "node",
+  "deps": ["core"],
+  "tags": ["juego", "raylib", "launcher"],
+  "hidden": false
+}

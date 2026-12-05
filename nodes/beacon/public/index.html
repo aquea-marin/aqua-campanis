@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beacon · Aqua Campanis</title>
+  <meta name="description" content="Panel local de nodos, identidad y auditoría de Aqua Campanis.">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="top">
+      <div class="brand">
+        <span class="star" aria-hidden="true">✦</span>
+        <div>
+          <h1>BEACON</h1>
+          <p>panel local de nodos · Aqua Campanis</p>
+        </div>
+      </div>
+      <div class="live" id="live" data-state="waiting">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="live-label">conectando…</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="identity card">
+        <h2>Identidad</h2>
+        <div class="identity-grid">
+          <div>
+            <span class="label">Usuario</span>
+            <strong id="user">—</strong>
+          </div>
+          <div>
+            <span class="label">UID / EUID</span>
+            <strong id="uid">—</strong>
+          </div>
+          <div>
+            <span class="label">Modo admin</span>
+            <strong id="mode">—</strong>
+          </div>
+          <div>
+            <span class="label">Sudo</span>
+            <strong id="sudo">—</strong>
+          </div>
+        </div>
+        <p class="hint" id="admin-hint">Los nodos root requieren <code>sudo -E</code>.</p>
+      </div>
+
+      <div class="counts">
+        <article class="card count">
+          <span class="label">Nodos</span>
+          <strong id="count-nodes">—</strong>
+        </article>
+        <article class="card count">
+          <span class="label">Solo root</span>
+          <strong id="count-admin">—</strong>
+        </article>
+        <article class="card count">
+          <span class="label">Servicios</span>
+          <strong id="count-services">—</strong>
+        </article>
+        <article class="card count">
+          <span class="label">Activo</span>
+          <strong id="uptime">—</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Nodos</h2>
+        <p>Descubiertos desde <code>node.json</code></p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Nodo</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Acceso</th>
+              <th scope="col">Depende de</th>
+              <th scope="col">Resumen</th>
+            </tr>
+          </thead>
+          <tbody id="nodes">
+            <tr><td colspan="6" class="empty">Cargando nodos…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Auditoría</h2>
+        <p>Últimas entradas de <code id="audit-path">audit.log</code></p>
+      </div>
+      <ol class="audit" id="audit">
+        <li class="empty">Sin actividad registrada todavía.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <span>✦ Aqua Campanis · proyecto fan no oficial</span>
+      <span id="version">nodos</span>
+    </footer>
+  </main>
+  <script src="/assets/app.js" type="module"></script>
+</body>
+</html>

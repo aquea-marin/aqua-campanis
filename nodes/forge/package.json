@@ -1,0 +1,20 @@
+{
+  "name": "@aqua/forge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Generador procedural de sigilos y constelaciones en ASCII y SVG",
+  "type": "module",
+  "bin": {
+    "aqua-forge": "./bin/forge.js"
+  },
+  "dependencies": {
+    "@aqua/core": "0.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

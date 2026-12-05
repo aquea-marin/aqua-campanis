@@ -1,0 +1,31 @@
+{
+  "name": "aqua-campanis-nodes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monorepo de nodos y bibliotecas de Aqua Campanis",
+  "type": "module",
+  "workspaces": [
+    "core",
+    "launcher",
+    "atlas",
+    "beacon",
+    "forge",
+    "sentinel",
+    "arcade"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces --if-present",
+    "aqua": "node launcher/bin/aqua.js",
+    "list": "node launcher/bin/aqua.js list",
+    "doctor": "node launcher/bin/aqua.js doctor",
+    "play": "node launcher/bin/aqua.js play",
+    "atlas": "node atlas/bin/atlas.js",
+    "beacon": "node beacon/bin/beacon.js",
+    "forge": "node forge/bin/forge.js",
+    "sentinel": "node sentinel/bin/sentinel.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

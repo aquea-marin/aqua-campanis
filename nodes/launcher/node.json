@@ -1,0 +1,14 @@
+{
+  "id": "launcher",
+  "name": "Launcher",
+  "version": "0.1.0",
+  "summary": "CLI aqua: descubre, ejecuta y protege los nodos desde una sola puerta.",
+  "kind": "tool",
+  "admin": false,
+  "entry": "bin/aqua.js",
+  "runtime": "node",
+  "deps": ["core"],
+  "tags": ["cli", "orquestación"],
+  "hidden": true,
+  "runnable": false
+}

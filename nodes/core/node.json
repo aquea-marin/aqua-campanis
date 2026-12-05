@@ -1,0 +1,11 @@
+{
+  "id": "core",
+  "name": "Core",
+  "version": "0.1.0",
+  "summary": "Identidad, auditoría, registro y ejecución compartida por todos los nodos.",
+  "kind": "library",
+  "admin": false,
+  "deps": [],
+  "tags": ["librería", "base", "seguridad"],
+  "hidden": false
+}

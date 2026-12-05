@@ -24,7 +24,16 @@ aqua-campanis/
 │   ├── aqua-drift/            # C++17 + raylib · mini-juego
 │   ├── aqua-fetch/            # Node · panel del sistema
 │   └── browser-lab/           # Node + Playwright · automatización
+├── nodes/                     # monorepo de bibliotecas y herramientas
+│   ├── core/                  # @aqua/core · identidad, auditoría, registro
+│   ├── launcher/              # aqua · CLI que descubre y ejecuta
+│   ├── atlas/                 # grafo SVG/HTML de dependencias
+│   ├── beacon/                # panel HTTP local en vivo
+│   ├── forge/                 # sigilos procedurales
+│   ├── sentinel/              # auditoría del sistema · solo root
+│   └── arcade/                # lanza Aqua Drift
 ├── web/                       # sitio de marca · HTML + CSS + JS
+├── .vscode/                   # tareas y launch configs
 ├── aqua-campanis.code-workspace
 └── NOTICE.md                  # proyecto fan + marca de agua
 ```
@@ -44,6 +53,48 @@ Abrir todo en VS Code:
 ```bash
 code ~/prog/aqua-campanis/aqua-campanis.code-workspace
 ```
+
+## Nodos
+
+El laboratorio tiene un monorepo de nodos pequeños, cada uno en su carpeta y
+con su propio `node.json`. `core` es la biblioteca compartida; el launcher
+descubre el resto y lo ejecuta desde una sola puerta.
+
+```bash
+cd nodes && npm install && npm test
+
+node launcher/bin/aqua.js list
+node launcher/bin/aqua.js doctor
+node launcher/bin/aqua.js graph       # nodes/atlas/out/atlas.svg + .html
+node launcher/bin/aqua.js forge "aqua campanis"
+node launcher/bin/aqua.js serve       # http://127.0.0.1:7787/
+node launcher/bin/aqua.js play        # compila y lanza Aqua Drift
+
+sudo -E node launcher/bin/aqua.js sentinel
+```
+
+| Nodo | Qué aporta |
+|---|---|
+| `core` | Identidad, auditoría JSONL, registro y runner |
+| `launcher` | CLI `aqua`, detección de root y bloqueo exclusivo |
+| `atlas` | Grafo radial de dependencias en SVG y HTML |
+| `beacon` | Panel local de solo lectura con SSE |
+| `forge` | Sigilos simétricos deterministas (ASCII/SVG) |
+| `sentinel` | Auditoría del sistema, exclusiva de root |
+| `arcade` | Lanza Aqua Drift mostrando el modo de identidad |
+
+### Modo admin real
+
+- Los nodos `admin` solo se ejecutan con `euid === 0`; tener sudo no basta.
+- Un intento sin root queda registrado como `denied` y sale con código **77**.
+- Mientras hay una operación admin activa, el resto de `run` se rechaza con
+  código **75**; consultar `list`, `info`, `admin` y `audit` sigue disponible.
+- El registro vive en `~/.local/state/aqua-campanis/audit.log` con permisos
+  `0600`. No hay escalada automática de privilegios.
+- `aqua admin` muestra usuario, uid/euid, estado de sudo, bloqueo y últimas
+  entradas. `aqua audit -n 20` las imprime.
+
+Detalles, arquitectura y cómo añadir un nodo: [`nodes/README.md`](nodes/README.md).
 
 ## Marca
 
@@ -69,6 +120,7 @@ Aqua Campanis · proyecto fan no oficial
 - `aqua-wave` y `aqua-drift`: en pantalla.
 - `aqua-fetch`: al pie del panel y en el JSON (`watermark`).
 - `browser-lab`: al final de cada ejecución y en el README.
+- `nodes`: en la CLI, el Atlas, Forge, Beacon, Sentinel y sus tests.
 
 ## Aviso
 

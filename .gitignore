@@ -4,6 +4,7 @@ labs/aqua-wave/build/
 labs/aqua-drift/bin/
 labs/aqua-drift/build/
 labs/*/out/
+nodes/atlas/out/
 
 # dependencias
 node_modules/

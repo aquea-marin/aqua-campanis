@@ -5,6 +5,14 @@
     { "name": "labs · aqua-drift", "path": "labs/aqua-drift" },
     { "name": "labs · aqua-fetch", "path": "labs/aqua-fetch" },
     { "name": "labs · browser-lab", "path": "labs/browser-lab" },
+    { "name": "nodes", "path": "nodes" },
+    { "name": "nodes · core", "path": "nodes/core" },
+    { "name": "nodes · launcher", "path": "nodes/launcher" },
+    { "name": "nodes · atlas", "path": "nodes/atlas" },
+    { "name": "nodes · beacon", "path": "nodes/beacon" },
+    { "name": "nodes · forge", "path": "nodes/forge" },
+    { "name": "nodes · sentinel", "path": "nodes/sentinel" },
+    { "name": "nodes · arcade", "path": "nodes/arcade" },
     { "name": "web", "path": "web" },
     { "name": "brand", "path": "brand" }
   ],
@@ -17,11 +25,14 @@
     "C_Cpp.default.intelliSenseMode": "linux-gcc-x64",
     "cmake.generator": "Ninja",
     "terminal.integrated.defaultProfile.linux": "bash",
+    "npm.packageManager": "npm",
+    "debug.javascript.defaultRuntimeExecutable": "node",
     "search.exclude": {
       "**/build": true,
       "**/bin": true,
       "**/node_modules": true,
-      "**/out": true
+      "**/out": true,
+      "**/package-lock.json": true
     }
   }
 }

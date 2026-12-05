@@ -1,0 +1,13 @@
+{
+  "id": "forge",
+  "name": "Forge",
+  "version": "0.1.0",
+  "summary": "Genera sigilos simétricos y constelaciones a partir de una semilla.",
+  "kind": "tool",
+  "admin": false,
+  "entry": "bin/forge.js",
+  "runtime": "node",
+  "deps": ["core"],
+  "tags": ["generativo", "arte", "ascii", "svg"],
+  "hidden": false
+}

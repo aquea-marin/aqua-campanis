@@ -1,0 +1,20 @@
+{
+  "name": "@aqua/arcade",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lanza Aqua Drift desde el launcher mostrando el modo de identidad",
+  "type": "module",
+  "bin": {
+    "aqua-arcade": "./bin/arcade.js"
+  },
+  "dependencies": {
+    "@aqua/core": "0.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

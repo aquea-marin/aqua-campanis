@@ -1,0 +1,13 @@
+{
+  "id": "atlas",
+  "name": "Atlas",
+  "version": "0.1.0",
+  "summary": "Convierte el registro de nodos en un grafo SVG y una página navegable.",
+  "kind": "tool",
+  "admin": false,
+  "entry": "bin/atlas.js",
+  "runtime": "node",
+  "deps": ["core"],
+  "tags": ["visualización", "svg", "arquitectura"],
+  "hidden": false
+}

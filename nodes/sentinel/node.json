@@ -1,0 +1,13 @@
+{
+  "id": "sentinel",
+  "name": "Sentinel",
+  "version": "0.1.0",
+  "summary": "Audita cuentas root, sudo, SSH, puertos y permisos del sistema.",
+  "kind": "admin",
+  "admin": true,
+  "entry": "bin/sentinel.js",
+  "runtime": "node",
+  "deps": ["core"],
+  "tags": ["seguridad", "root", "auditoría"],
+  "hidden": false
+}

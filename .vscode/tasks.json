@@ -1,0 +1,126 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "aqua: list",
+      "detail": "Lista los nodos y su nivel de acceso",
+      "type": "shell",
+      "command": "node",
+      "args": ["nodes/launcher/bin/aqua.js", "list"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "aqua: doctor",
+      "detail": "Comprueba Node, registro, compiladores, raylib, juego y auditoría",
+      "type": "shell",
+      "command": "node",
+      "args": ["nodes/launcher/bin/aqua.js", "doctor"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "aqua: admin",
+      "detail": "Identidad, sudo, bloqueo y últimas entradas de auditoría",
+      "type": "shell",
+      "command": "node",
+      "args": ["nodes/launcher/bin/aqua.js", "admin"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "aqua: auditar (sudo)",
+      "detail": "Ejecuta Sentinel como root y escribe en la auditoría",
+      "type": "shell",
+      "command": "sudo",
+      "args": ["-E", "node", "nodes/launcher/bin/aqua.js", "sentinel", "--verbose"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "echo": true }
+    },
+    {
+      "label": "aqua: grafo",
+      "detail": "Genera nodes/atlas/out/atlas.svg y atlas.html",
+      "type": "shell",
+      "command": "node",
+      "args": ["nodes/launcher/bin/aqua.js", "graph"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "aqua: sigilo",
+      "detail": "Genera un sigilo procedural con Forge",
+      "type": "shell",
+      "command": "node",
+      "args": ["nodes/launcher/bin/aqua.js", "forge", "aqua campanis"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "aqua: jugar",
+      "detail": "Compila si hace falta y lanza Aqua Drift",
+      "type": "shell",
+      "command": "node",
+      "args": ["nodes/launcher/bin/aqua.js", "play"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "aqua: smoke del juego",
+      "detail": "Compila y captura out/smoke.png sin ventana",
+      "type": "shell",
+      "command": "node",
+      "args": ["nodes/launcher/bin/aqua.js", "play", "--smoke"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "beacon: panel",
+      "detail": "Sirve el panel en http://127.0.0.1:7787/",
+      "type": "shell",
+      "command": "node",
+      "args": ["nodes/beacon/bin/beacon.js", "--port", "7787"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "nodes: instalar",
+      "detail": "npm install de todos los workspaces",
+      "type": "shell",
+      "command": "npm",
+      "args": ["--prefix", "nodes", "install"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "nodes: tests",
+      "detail": "Ejecuta los tests de todos los nodos",
+      "type": "shell",
+      "command": "npm",
+      "args": ["--prefix", "nodes", "test"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "web: previsualizar",
+      "detail": "Sirve la web en http://localhost:8080/",
+      "type": "shell",
+      "command": "./web/serve.sh",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    }
+  ]
+}

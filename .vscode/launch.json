@@ -1,0 +1,90 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "aqua: list",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/nodes/launcher/bin/aqua.js",
+      "args": ["list"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "aqua: admin",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/nodes/launcher/bin/aqua.js",
+      "args": ["admin"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "aqua: doctor",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/nodes/launcher/bin/aqua.js",
+      "args": ["doctor"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "atlas: grafo",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/nodes/atlas/bin/atlas.js",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "beacon: panel",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/nodes/beacon/bin/beacon.js",
+      "args": ["--port", "7787"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "serverReadyAction": {
+        "pattern": "http://127\\.0\\.0\\.1:(\\d+)/",
+        "uriFormat": "http://127.0.0.1:%s/",
+        "action": "openExternally"
+      }
+    },
+    {
+      "name": "forge: sigilo",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/nodes/forge/bin/forge.js",
+      "args": ["aqua campanis", "--size", "15", "--palette", "abyss"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "arcade: plan",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/nodes/arcade/bin/arcade.js",
+      "args": ["--dry-run"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "sentinel: ayuda",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/nodes/sentinel/bin/sentinel.js",
+      "args": ["--help"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ]
+}
