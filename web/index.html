@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aqua Campanis — Código con calma de océano</title>
+  <meta name="description" content="Aqua Campanis: laboratorio creativo y proyecto fan no oficial. Juegos en C++, herramientas de terminal y automatización con una identidad de mar y estrellas.">
+  <meta name="theme-color" content="#04121f">
+  <meta name="color-scheme" content="dark">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/emblem-1024.png">
+  <link rel="canonical" href="https://aquea-marin.github.io/aqua-campanis/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aqua Campanis">
+  <meta property="og:title" content="Aqua Campanis — Código con calma de océano">
+  <meta property="og:description" content="Una estrella de seis puntas, una paleta de profundidad y proyectos que van de la terminal al navegador.">
+  <meta property="og:url" content="https://aquea-marin.github.io/aqua-campanis/">
+  <meta property="og:image" content="https://aquea-marin.github.io/aqua-campanis/assets/social-1280x640.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aqua Campanis">
+  <meta name="twitter:description" content="Código con calma de océano. Proyecto fan no oficial.">
+  <meta name="twitter:image" content="https://aquea-marin.github.io/aqua-campanis/assets/social-1280x640.png">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-star" viewBox="0 0 100 100" aria-hidden="true">
+          <use href="#star6"></use>
+        </svg>
+        <span class="brand-text">
+          <strong>Aqua Campanis</strong>
+          <small>proyecto fan no oficial</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#marca">Marca</a>
+        <a href="#estudio">Estudio</a>
+        <a class="nav-cta" href="#descarga">Descargar</a>
+      </nav>
+
+      <button class="menu-btn" id="menu-btn" type="button"
+              aria-controls="nav" aria-expanded="false" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ───────────────────────── HERO ───────────────────────── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="ocean" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-aura" aria-hidden="true"></div>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Laboratorio creativo · fan project
+          </p>
+
+          <h1 id="hero-title">
+            <span class="hero-brand">Aqua Campanis</span>
+            <span class="hero-line">Código con <em>calma</em> de océano.</span>
+          </h1>
+
+          <p class="lede">
+            Una estrella de seis puntas, una paleta de profundidad y proyectos
+            que van de la terminal al navegador. Sin prisa, sin ruido, sin arte
+            oficial: geometría propia y mucho mar.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="#proyectos">
+              Explorar proyectos
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#marca">Ver la marca</a>
+          </div>
+
+          <ul class="hero-stats" aria-label="Datos rápidos">
+            <li><strong>04</strong><span>labs vivos</span></li>
+            <li><strong>00</strong><span>dependencias en aqua-fetch</span></li>
+            <li><strong>06</strong><span>puntas de estrella</span></li>
+          </ul>
+        </div>
+
+        <figure class="hero-art" data-tilt>
+          <div class="art-frame">
+            <img src="assets/banner-1600x500.png"
+                 alt="Banner oficial de Aqua Campanis: estrella de seis puntas sobre un fondo marino"
+                 width="1600" height="500" fetchpriority="high">
+            <span class="art-shine" aria-hidden="true"></span>
+          </div>
+          <figcaption><span class="tag">Banner oficial</span> 1600 × 500 · PNG</figcaption>
+        </figure>
+      </div>
+
+      <a class="scroll-cue" href="#proyectos" aria-label="Bajar a proyectos">
+        <span aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ───────────────────────── MARQUEE ───────────────────────── -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>C++17</span><i>✦</i><span>raylib 6.2</span><i>✦</i><span>Node 26</span><i>✦</i>
+        <span>Playwright</span><i>✦</i><span>CMake</span><i>✦</i><span>VS Code</span><i>✦</i>
+        <span>cero dependencias</span><i>✦</i><span>fan project</span><i>✦</i>
+        <span>C++17</span><i>✦</i><span>raylib 6.2</span><i>✦</i><span>Node 26</span><i>✦</i>
+        <span>Playwright</span><i>✦</i><span>CMake</span><i>✦</i><span>VS Code</span><i>✦</i>
+        <span>cero dependencias</span><i>✦</i><span>fan project</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ───────────────────────── PROYECTOS ───────────────────────── -->
+    <section class="section" id="proyectos" aria-labelledby="proyectos-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Del laboratorio</p>
+          <h2 id="proyectos-title">Cuatro olas, cuatro proyectos.</h2>
+          <p class="section-lede">
+            Cada carpeta compila, pasa sus pruebas y tiene su propio README.
+            Esto no es un portafolio de capturas: es código que corre.
+          </p>
+        </header>
+
+        <div class="projects">
+          <article class="card card-wide reveal" style="--delay:.04s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-top">
+              <span class="card-icon icon-star" aria-hidden="true">
+                <svg viewBox="0 0 100 100"><use href="#star6"></use></svg>
+              </span>
+              <span class="status status-live">Jugable</span>
+            </div>
+            <h3>Aqua Drift</h3>
+            <p class="card-kicker">Arcade submarino</p>
+            <p class="card-text">
+              Recoge burbujas, esquiva medusas y persigue el récord. Arte
+              procedural, cero assets y una estrella que nunca deja de girar.
+            </p>
+            <ul class="tags" aria-label="Tecnologías">
+              <li>C++17</li><li>raylib 6.2</li><li>SDL</li><li>Make + CMake</li>
+            </ul>
+            <p class="card-foot"><span>labs/aqua-drift</span><span class="arrow" aria-hidden="true">↗</span></p>
+          </article>
+
+          <article class="card reveal" style="--delay:.08s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-top">
+              <span class="card-icon icon-term" aria-hidden="true"><span>&gt;_</span></span>
+              <span class="status status-live">7 tests</span>
+            </div>
+            <h3>Aqua Fetch</h3>
+            <p class="card-kicker">Tu sistema, en una ola</p>
+            <p class="card-text">
+              Panel de terminal con OS, CPU, memoria, disco y resolución.
+              Cero dependencias, salida JSON y marca de agua al pie.
+            </p>
+            <ul class="tags" aria-label="Tecnologías">
+              <li>Node 26</li><li>ESM</li><li>node:test</li>
+            </ul>
+            <p class="card-foot"><span>labs/aqua-fetch</span><span class="arrow" aria-hidden="true">↗</span></p>
+          </article>
+
+          <article class="card reveal" style="--delay:.12s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-top">
+              <span class="card-icon icon-wave" aria-hidden="true">
+                <svg viewBox="0 0 64 32"><path d="M2 20c6-10 12-10 18 0s12 10 18 0 12-10 18 0 12 10 18 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+              </span>
+              <span class="status">Compila</span>
+            </div>
+            <h3>Aqua Wave</h3>
+            <p class="card-kicker">Ondas en la terminal</p>
+            <p class="card-text">
+              Simulación ASCII con color 24-bit, pantalla alternativa y salida
+              limpia con Ctrl+C. El primer paso fuera de Python.
+            </p>
+            <ul class="tags" aria-label="Tecnologías">
+              <li>C++17</li><li>ANSI truecolor</li><li>CMake</li>
+            </ul>
+            <p class="card-foot"><span>labs/aqua-wave</span><span class="arrow" aria-hidden="true">↗</span></p>
+          </article>
+
+          <article class="card reveal" style="--delay:.16s">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-top">
+              <span class="card-icon icon-globe" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 32h48M32 8c8 8 8 40 0 48M32 8c-8 8-8 40 0 48" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+              </span>
+              <span class="status">Automatizado</span>
+            </div>
+            <h3>Browser Lab</h3>
+            <p class="card-kicker">Navegador sin manos</p>
+            <p class="card-text">
+              Capturas, auditorías y tests E2E con Chromium y Firefox.
+              El mismo navegador que estás usando, pero por código.
+            </p>
+            <ul class="tags" aria-label="Tecnologías">
+              <li>Playwright</li><li>Node 26</li><li>E2E</li>
+            </ul>
+            <p class="card-foot"><span>labs/browser-lab</span><span class="arrow" aria-hidden="true">↗</span></p>
+          </article>
+        </div>
+
+        <aside class="oven reveal">
+          <span class="oven-mark" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><use href="#star6"></use></svg>
+          </span>
+          <p>
+            <strong>Tide</strong> también se está cocinando: un temporizador de
+            enfoque con olas y lluvia generadas en el navegador.
+            <span class="status status-soon">en el horno</span>
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── MARCA ───────────────────────── -->
+    <section class="section section-alt" id="marca" aria-labelledby="marca-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Identidad</p>
+          <h2 id="marca-title">Una marca que se puede tocar.</h2>
+          <p class="section-lede">
+            Vectorial cuando hace falta, PNG cuando corre prisa. La estrella es
+            geometría original de seis puntas: homenaje, nunca copia.
+          </p>
+        </header>
+
+        <figure class="brand-banner reveal">
+          <img src="assets/banner-1600x500.png"
+               alt="Banner horizontal de Aqua Campanis con la estrella y el wordmark"
+               width="1600" height="500" loading="lazy">
+          <figcaption>
+            <span>Banner principal</span>
+            <a href="assets/banner-1600x500.png" download>Descargar PNG</a>
+          </figcaption>
+        </figure>
+
+        <div class="brand-grid">
+          <figure class="brand-tile reveal" style="--delay:.05s">
+            <div class="tile-stage tile-emblem">
+              <img src="assets/emblem-1024.png" alt="Emblema circular de Aqua Campanis" width="1024" height="1024" loading="lazy">
+            </div>
+            <figcaption><span>Emblema</span><small>1024 × 1024 · RGBA</small></figcaption>
+          </figure>
+
+          <figure class="brand-tile reveal" style="--delay:.1s">
+            <div class="tile-stage tile-logo">
+              <img src="assets/logo-horizontal-transparent-1600.png" alt="Logotipo horizontal transparente de Aqua Campanis" width="1600" height="500" loading="lazy">
+            </div>
+            <figcaption><span>Lockup</span><small>1600 × 500 · transparente</small></figcaption>
+          </figure>
+
+          <figure class="brand-tile reveal" style="--delay:.15s">
+            <div class="tile-stage tile-social">
+              <img src="assets/social-1280x640.png" alt="Tarjeta social de Aqua Campanis" width="1280" height="640" loading="lazy">
+            </div>
+            <figcaption><span>Social</span><small>1280 × 640 · OG image</small></figcaption>
+          </figure>
+        </div>
+
+        <div class="brand-columns">
+          <div class="panel reveal">
+            <div class="panel-head">
+              <h3>Paleta</h3>
+              <p>Haz clic en un color para copiar el HEX.</p>
+            </div>
+            <div class="swatches">
+              <button class="swatch" type="button" data-hex="#04121F" style="--c:#04121F"><span>Navy Dark</span><b>#04121F</b></button>
+              <button class="swatch" type="button" data-hex="#071B2C" style="--c:#071B2C"><span>Navy</span><b>#071B2C</b></button>
+              <button class="swatch" type="button" data-hex="#0B3350" style="--c:#0B3350"><span>Navy Mid</span><b>#0B3350</b></button>
+              <button class="swatch" type="button" data-hex="#0E7C86" style="--c:#0E7C86"><span>Deep Teal</span><b>#0E7C86</b></button>
+              <button class="swatch" type="button" data-hex="#2FE0CF" style="--c:#2FE0CF"><span>Aqua</span><b>#2FE0CF</b></button>
+              <button class="swatch" type="button" data-hex="#7DF9FF" style="--c:#7DF9FF"><span>Cyan</span><b>#7DF9FF</b></button>
+              <button class="swatch" type="button" data-hex="#CFFDFF" style="--c:#CFFDFF"><span>Seafoam</span><b>#CFFDFF</b></button>
+              <button class="swatch" type="button" data-hex="#EAFDFF" style="--c:#EAFDFF"><span>Ice</span><b>#EAFDFF</b></button>
+              <button class="swatch" type="button" data-hex="#FFC96B" style="--c:#FFC96B"><span>Star Gold</span><b>#FFC96B</b></button>
+            </div>
+          </div>
+
+          <div class="panel reveal" style="--delay:.08s">
+            <div class="panel-head">
+              <h3>Tipografía</h3>
+              <p>Fira Sans · Fira Mono para código.</p>
+            </div>
+            <div class="type-specimen">
+              <p class="type-row"><span class="type-weight">Light 300</span><span class="type-sample w300">Aqua Campanis</span></p>
+              <p class="type-row"><span class="type-weight">Medium 500</span><span class="type-sample w500">Aqua Campanis</span></p>
+              <p class="type-row"><span class="type-weight">Heavy 900</span><span class="type-sample w900">AQUA</span></p>
+              <p class="type-row"><span class="type-weight">Mono</span><span class="type-sample mono">aqua-fetch --json</span></p>
+            </div>
+            <div class="type-note">
+              <span class="mini-star" aria-hidden="true">✦</span>
+              Letter-spacing amplio en títulos, tracking cerrado en el wordmark.
+            </div>
+          </div>
+        </div>
+
+        <div class="download-row reveal">
+          <a class="btn btn-primary" href="assets/aqua-campanis-brand.zip" download>
+            Descargar kit de marca
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5 9l5 5 5-5M4 17h12"/></svg>
+          </a>
+          <span class="download-meta">ZIP · SVG + PNG + guía · 2,2 MB</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── ESTUDIO ───────────────────────── -->
+    <section class="section" id="estudio" aria-labelledby="estudio-title">
+      <div class="wrap estudio">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Cómo se hace</p>
+          <h2 id="estudio-title">Del papel a la terminal en tres olas.</h2>
+          <p class="section-lede">
+            Sin prisas y sin magia: una idea pequeña, un prototipo que corre y
+            una publicación con su aviso de fan project.
+          </p>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">01</span>
+            <h3>Una estrella</h3>
+            <p>Geometría original de seis puntas, paleta de profundidad y tipografía Fira Sans. Nada de arte oficial.</p>
+          </li>
+          <li class="step reveal" style="--delay:.08s">
+            <span class="step-num">02</span>
+            <h3>Un prototipo</h3>
+            <p>Make, CMake, Node o Playwright. Si no compila y no pasa el test, no existe. Marca de agua desde el primer commit.</p>
+          </li>
+          <li class="step reveal" style="--delay:.16s">
+            <span class="step-num">03</span>
+            <h3>Una ola</h3>
+            <p>README, capturas, ZIP de marca y release beta. Publicado con aviso claro: proyecto fan no oficial.</p>
+          </li>
+        </ol>
+
+        <blockquote class="quote reveal">
+          <svg class="quote-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star6"></use></svg>
+          <p>“La estrella es un homenaje, no una copia: seis puntas propias, cero personajes y todo el mar dentro.”</p>
+          <footer>— Aqua Campanis</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── DESCARGA ───────────────────────── -->
+    <section class="section" id="descarga" aria-labelledby="descarga-title">
+      <div class="wrap">
+        <div class="cta reveal">
+          <div class="cta-aura" aria-hidden="true"></div>
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Llévate la marca</p>
+          <h2 id="descarga-title">El océano cabe en un ZIP.</h2>
+          <p>
+            Emblema, lockups, banners, favicon y guía de uso. Vectorial para
+            imprimir, PNG para publicar. Y si algo no encaja, se regenera.
+          </p>
+          <div class="actions actions-center">
+            <a class="btn btn-primary" href="assets/aqua-campanis-brand.zip" download>
+              Descargar kit 2,2 MB
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5 9l5 5 5-5M4 17h12"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/aquea-marin" target="_blank" rel="noopener noreferrer">
+              Ver GitHub
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4h9v9M16 4 5 15"/></svg>
+            </a>
+          </div>
+          <p class="cta-note">Proyecto fan no oficial · sin personajes, logos ni arte oficial.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <svg class="brand-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star6"></use></svg>
+          <span class="brand-text"><strong>Aqua Campanis</strong><small>proyecto fan no oficial</small></span>
+        </a>
+        <p>Código con calma de océano. Hecho a mano, compilado con cariño.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Enlaces del pie">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#marca">Marca</a>
+        <a href="#estudio">Estudio</a>
+        <a href="#descarga">Descarga</a>
+        <a href="https://github.com/aquea-marin" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <p>© <span id="year">2026</span> Aqua Campanis · Fan project</p>
+      <p class="watermark">✦ Aqua Campanis · proyecto fan no oficial</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#7df9ff"/>
+        <stop offset=".55" stop-color="#2fe0cf"/>
+        <stop offset="1" stop-color="#0e7c86"/>
+      </linearGradient>
+      <symbol id="star6" viewBox="0 0 100 100">
+        <polygon points="50,0 60,32.7 93.3,25 70,50 93.3,75 60,67.3 50,100 40,67.3 6.7,75 30,50 6.7,25 40,32.7"
+                 fill="url(#starGrad)"/>
+        <circle cx="50" cy="50" r="7" fill="#eafdff"/>
+      </symbol>
+    </defs>
+  </svg>
+</body>
+</html>

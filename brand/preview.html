@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aqua Campanis — Identidad visual</title>
+<style>
+  :root{
+    --navy-dark:#04121F; --navy:#071B2C; --navy-mid:#0B3350;
+    --aqua:#2FE0CF; --cyan:#7DF9FF; --ice:#EAFDFF; --seafoam:#CFFDFF;
+    --teal:#0E7C86; --gold:#FFC96B;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:"Fira Sans","DejaVu Sans",sans-serif;
+    background:var(--navy-dark);color:var(--ice);
+  }
+  header{
+    padding:56px 40px 40px;text-align:center;
+    background:
+      radial-gradient(60% 120% at 70% 0%, rgba(47,224,207,.18), transparent 60%),
+      linear-gradient(180deg,var(--navy-mid),var(--navy-dark));
+    border-bottom:1px solid rgba(125,249,255,.15);
+  }
+  header h1{font-size:44px;margin:0;letter-spacing:2px}
+  header h1 span{font-weight:300;color:var(--seafoam)}
+  header p{margin:10px 0 0;color:#79E9DF;letter-spacing:5px;font-size:12px;text-transform:uppercase}
+  main{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+  section{margin:56px 0}
+  h2{font-size:13px;letter-spacing:6px;text-transform:uppercase;color:var(--aqua);
+     border-bottom:1px solid rgba(47,224,207,.25);padding-bottom:10px}
+  .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  figure{margin:0;background:rgba(255,255,255,.03);border:1px solid rgba(125,249,255,.12);
+    border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+  figure.light{background:#F3FBFA;border-color:#cfe9e6}
+  figure.light figcaption{color:#243b45}
+  figure img{width:100%;height:auto;display:block;border-radius:8px}
+  figcaption{font-size:12px;color:#9fd8d2;display:flex;justify-content:space-between;gap:8px}
+  .wide img{max-width:100%}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .swatch{border-radius:12px;padding:14px;height:96px;display:flex;align-items:flex-end;
+    font-size:11px;font-weight:600;letter-spacing:.5px;border:1px solid rgba(255,255,255,.08)}
+  ul{line-height:1.7;color:#bfe9e4}
+  code{background:rgba(125,249,255,.1);padding:2px 6px;border-radius:5px;font-size:13px}
+  footer{text-align:center;color:#5f8f8b;font-size:12px;padding:30px}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>AQUA</span> CAMPANIS</h1>
+  <p>Estudio creativo · Código y océano</p>
+</header>
+
+<main>
+  <section class="wide">
+    <h2>Logo (imagen aportada)</h2>
+    <figure><img src="png/logo-1280x640.png" alt="Logo Aqua Campanis"><figcaption><span>logo-1280x640</span><span>1280×640 · RGB</span></figcaption></figure>
+  </section>
+
+  <section>
+    <h2>Lockup principal</h2>
+    <figure class="wide">
+      <img src="svg/logo-horizontal.svg" alt="Logo horizontal Aqua Campanis">
+      <figcaption><span>logo-horizontal</span><span>SVG · 1600×500</span></figcaption>
+    </figure>
+    <div class="grid" style="margin-top:20px">
+      <figure class="light">
+        <img src="png/logo-horizontal-transparent-1600.png" alt="Logo transparente">
+        <figcaption><span>transparente</span><span>fondo claro</span></figcaption>
+      </figure>
+      <figure>
+        <img src="png/logo-horizontal-mono-1600.png" alt="Logo monocromo">
+        <figcaption><span>monocromo</span><span>1 tinta</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Emblema</h2>
+    <div class="grid">
+      <figure><img src="png/emblem-1024.png" alt="Emblema"><figcaption><span>emblem-1024</span><span>avatar</span></figcaption></figure>
+      <figure class="light"><img src="png/emblem-mono-512.png" alt="Emblema mono"><figcaption><span>mono</span><span>transparente</span></figcaption></figure>
+      <figure><img src="png/favicon-512.png" alt="Favicon"><figcaption><span>favicon-512</span><span>app icon</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wide">
+    <h2>Banner 1600×500 (imagen aportada)</h2>
+    <figure><img src="png/banner-1600x500.png" alt="Banner oficial"><figcaption><span>banner-1600x500</span><span>web / cabecera</span></figcaption></figure>
+  </section>
+
+  <section class="wide">
+    <h2>Banner 1500×500</h2>
+    <figure><img src="png/banner-1500x500.png" alt="Banner 1500x500"><figcaption><span>banner-1500x500</span><span>X / web</span></figcaption></figure>
+  </section>
+
+  <section class="wide">
+    <h2>Social preview 1280×640</h2>
+    <figure><img src="png/social-1280x640.png" alt="Social preview"><figcaption><span>social-1280x640</span><span>GitHub</span></figcaption></figure>
+  </section>
+
+  <section>
+    <h2>Paleta</h2>
+    <div class="swatches">
+      <div class="swatch" style="background:#04121F;color:#9fd8d2">#04121F<br>Navy Dark</div>
+      <div class="swatch" style="background:#071B2C;color:#9fd8d2">#071B2C<br>Navy</div>
+      <div class="swatch" style="background:#0B3350;color:#cfeff0">#0B3350<br>Navy Mid</div>
+      <div class="swatch" style="background:#2FE0CF;color:#052a2a">#2FE0CF<br>Aqua</div>
+      <div class="swatch" style="background:#7DF9FF;color:#052a2a">#7DF9FF<br>Cyan</div>
+      <div class="swatch" style="background:#EAFDFF;color:#0B3350">#EAFDFF<br>Ice</div>
+      <div class="swatch" style="background:#0E7C86;color:#dffdfa">#0E7C86<br>Deep Teal</div>
+      <div class="swatch" style="background:#FFC96B;color:#3a2600">#FFC96B<br>Star Gold</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Notas de uso</h2>
+    <ul>
+      <li>Espacio libre alrededor del logo: ≈ 1/3 del emblema.</li>
+      <li>Mínimo lockup horizontal: 240 px de ancho. Emblema: 24 px.</li>
+      <li>No deformar, rotar ni recolorear fuera de la paleta.</li>
+      <li>Vectores editables en <code>svg/</code>; PNG listos en <code>png/</code>.</li>
+      <li>Proyecto fan no oficial: sin personajes ni logotipos de <em>Oshi no Ko</em>.</li>
+    </ul>
+  </section>
+</main>
+<footer>Aqua Campanis · 2026 · Generado con generate-brand.py</footer>
+</body>
+</html>

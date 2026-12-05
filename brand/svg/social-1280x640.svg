@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#071B2C"/>
+      <stop offset="55%" stop-color="#0B3350"/>
+      <stop offset="100%" stop-color="#04121F"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="72%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#2FE0CF" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#2FE0CF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#2FE0CF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7DF9FF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#7DF9FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="starGradB" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#EAFDFF"/>
+      <stop offset="30%" stop-color="#7DF9FF"/>
+      <stop offset="65%" stop-color="#2FE0CF"/>
+      <stop offset="100%" stop-color="#0E7C86"/>
+    </linearGradient>
+    <linearGradient id="wave1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2FE0CF" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#2FE0CF" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="wave2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7DF9FF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#7DF9FF" stop-opacity="0.01"/>
+    </linearGradient>
+    <filter id="glowB" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#halo)"/>
+  <g><path d="M 0 0 L 130 0 L 300 1200 L 120 1200 Z" fill="url(#ray)" opacity="0.1" transform="translate(560,-120) rotate(22 0 0)"/><path d="M 0 0 L 130 0 L 300 1200 L 120 1200 Z" fill="url(#ray)" opacity="0.07" transform="translate(700,-120) rotate(8 0 0)"/><path d="M 0 0 L 130 0 L 300 1200 L 120 1200 Z" fill="url(#ray)" opacity="0.06" transform="translate(420,-120) rotate(34 0 0)"/></g>
+
+  <!-- constelación -->
+  <g opacity="0.9">
+    <path d="M 848.4000000000001 379.20000000000005 L 958.4000000000001 299.20000000000005 L 1093.4 244.20000000000005"
+          fill="none" stroke="#7DF9FF" stroke-width="1" stroke-dasharray="3 7" opacity="0.35"/>
+    <circle cx="1118.4" cy="219.20000000000005" r="3" fill="#EAFDFF" opacity="0.8"/>
+    <circle cx="833.4000000000001" cy="391.20000000000005" r="2" fill="#7DF9FF" opacity="0.7"/>
+  </g>
+
+  <path d="M 998.40,181.20 L 1025.26,292.68 L 1135.23,260.20 L 1052.12,339.20 L 1135.23,418.20 L 1025.26,385.72 L 998.40,497.20 L 971.54,385.72 L 861.57,418.20 L 944.68,339.20 L 861.57,260.20 L 971.54,292.68 Z" fill="url(#starGradB)" filter="url(#glowB)" opacity="0.75"/>
+  <path d="M 998.40,181.20 L 1025.26,292.68 L 1135.23,260.20 L 1052.12,339.20 L 1135.23,418.20 L 1025.26,385.72 L 998.40,497.20 L 971.54,385.72 L 861.57,418.20 L 944.68,339.20 L 861.57,260.20 L 971.54,292.68 Z" fill="url(#starGradB)" stroke="#EAFDFF"
+        stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="998.4000000000001" cy="339.20000000000005" r="47" fill="#7DF9FF" opacity="0.15" filter="url(#soft)"/>
+  <path d="M 1061.60,225.44 L 1065.62,253.02 L 1093.20,257.04 L 1065.62,261.06 L 1061.60,288.64 L 1057.58,261.06 L 1030.00,257.04 L 1057.58,253.02 Z" fill="#EAFDFF" opacity="0.95"/>
+  <path d="M 911.50,370.80 L 913.51,384.59 L 927.30,386.60 L 913.51,388.61 L 911.50,402.40 L 909.49,388.61 L 895.70,386.60 L 909.49,384.59 Z" fill="#7DF9FF" opacity="0.8"/>
+
+  <!-- ondas inferiores -->
+  <path d="M 0 512 Q 230.39999999999998 461 460.79999999999995 512 T 921.5999999999999 512 T 1280 499 L 1280 640 L 0 640 Z" fill="url(#wave1)"/>
+  <path d="M 0 576 Q 281.6 538 563.2 576 T 1100.8 576 T 1280 563 L 1280 640 L 0 640 Z" fill="url(#wave2)"/>
+
+  
+  <g transform="translate(1152,461)" opacity="0.5">
+    <path d="M -46 0 A 46 42 0 0 1 46 0 Z" fill="#2FE0CF" opacity="0.20" stroke="#7DF9FF" stroke-width="1.5"/>
+    <path d="M -22 4 q 6 26 -4 48" fill="none" stroke="#7DF9FF" stroke-width="1.4" opacity="0.7"/>
+    <path d="M 0 6 q 8 30 0 52" fill="none" stroke="#7DF9FF" stroke-width="1.4" opacity="0.6"/>
+    <path d="M 22 4 q -6 26 4 44" fill="none" stroke="#7DF9FF" stroke-width="1.4" opacity="0.7"/>
+  </g>
+  <circle cx="665.6" cy="140.8" r="9" fill="none" stroke="#7DF9FF" stroke-width="1.6" opacity="0.28"/><circle cx="729.6" cy="435.2" r="14" fill="none" stroke="#7DF9FF" stroke-width="1.6" opacity="0.2"/><circle cx="780.8" cy="243.2" r="5" fill="none" stroke="#7DF9FF" stroke-width="1.6" opacity="0.26"/><circle cx="1152.0" cy="115.2" r="7" fill="none" stroke="#7DF9FF" stroke-width="1.6" opacity="0.22"/><circle cx="1100.8" cy="512.0" r="10" fill="none" stroke="#7DF9FF" stroke-width="1.6" opacity="0.18"/><circle cx="614.4" cy="550.4" r="6" fill="none" stroke="#7DF9FF" stroke-width="1.6" opacity="0.16"/><circle cx="1216.0" cy="352.0" r="4" fill="none" stroke="#7DF9FF" stroke-width="1.6" opacity="0.3"/><circle cx="844.8" cy="76.8" r="6" fill="none" stroke="#7DF9FF" stroke-width="1.6" opacity="0.18"/>
+
+  
+  <g transform="translate(76,258) scale(0.86)" text-anchor="start">
+    <text x="0" y="0" font-family="Fira Sans Light" font-size="104" letter-spacing="8" fill="#CFFDFF">AQUA</text>
+    <text x="318" y="0" font-family="Fira Sans Heavy" font-size="104" letter-spacing="4" fill="#F4FFFD">CAMPANIS</text>
+    <line x1="2" y1="34" x2="168" y2="34" stroke="#2FE0CF" stroke-width="3" opacity="0.7"/>
+    <text x="2" y="80" font-family="Fira Sans Medium" font-size="23" letter-spacing="7" fill="#79E9DF" opacity="0.95">ESTUDIO CREATIVO · CÓDIGO Y OCÉANO</text>
+  </g>
+</svg>

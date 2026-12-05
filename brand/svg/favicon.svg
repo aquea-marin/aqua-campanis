@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#12476E"/>
+      <stop offset="100%" stop-color="#04121F"/>
+    </linearGradient>
+    <linearGradient id="fst" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#EAFDFF"/>
+      <stop offset="35%" stop-color="#7DF9FF"/>
+      <stop offset="100%" stop-color="#2FE0CF"/>
+    </linearGradient>
+    <filter id="fglow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="10.0"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="96.0" fill="url(#fbg)"/>
+  <path d="M 256.00,144.00 L 275.04,223.02 L 352.99,200.00 L 294.08,256.00 L 352.99,312.00 L 275.04,288.98 L 256.00,368.00 L 236.96,288.98 L 159.01,312.00 L 217.92,256.00 L 159.01,200.00 L 236.96,223.02 Z" fill="url(#fst)" filter="url(#fglow)" opacity="0.8"/>
+  <path d="M 256.00,144.00 L 275.04,223.02 L 352.99,200.00 L 294.08,256.00 L 352.99,312.00 L 275.04,288.98 L 256.00,368.00 L 236.96,288.98 L 159.01,312.00 L 217.92,256.00 L 159.01,200.00 L 236.96,223.02 Z" fill="url(#fst)" stroke="#EAFDFF" stroke-width="3.0" stroke-linejoin="round"/>
+  <circle cx="256.0" cy="256.0" r="18.0" fill="#FFFFFF" opacity="0.9"/>
+</svg>

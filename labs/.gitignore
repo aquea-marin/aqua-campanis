@@ -1,0 +1,15 @@
+# salidas de los labs nativos
+aqua-wave/bin/
+aqua-wave/build/
+aqua-drift/bin/
+aqua-drift/build/
+out/
+
+*.o
+*.obj
+*.exe
+.cache/
+compile_commands.json
+.vscode/*.log
+node_modules/
+aqua-drift.best

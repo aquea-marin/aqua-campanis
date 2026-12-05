@@ -1,0 +1,27 @@
+{
+  "folders": [
+    { "name": "aqua-campanis", "path": "." },
+    { "name": "labs · aqua-wave", "path": "labs/aqua-wave" },
+    { "name": "labs · aqua-drift", "path": "labs/aqua-drift" },
+    { "name": "labs · aqua-fetch", "path": "labs/aqua-fetch" },
+    { "name": "labs · browser-lab", "path": "labs/browser-lab" },
+    { "name": "web", "path": "web" },
+    { "name": "brand", "path": "brand" }
+  ],
+  "settings": {
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "editor.formatOnSave": false,
+    "C_Cpp.default.cppStandard": "c++17",
+    "C_Cpp.default.compilerPath": "/usr/bin/g++",
+    "C_Cpp.default.intelliSenseMode": "linux-gcc-x64",
+    "cmake.generator": "Ninja",
+    "terminal.integrated.defaultProfile.linux": "bash",
+    "search.exclude": {
+      "**/build": true,
+      "**/bin": true,
+      "**/node_modules": true,
+      "**/out": true
+    }
+  }
+}

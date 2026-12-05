@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "aqua-fetch (panel)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/bin/aqua-fetch.js",
+      "args": [],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "aqua-fetch (JSON)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/bin/aqua-fetch.js",
+      "args": ["--json"],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ]
+}

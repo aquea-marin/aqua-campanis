@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build (make)",
+      "type": "shell",
+      "command": "make",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "run",
+      "type": "shell",
+      "command": "make run",
+      "dependsOn": "build (make)",
+      "problemMatcher": []
+    },
+    {
+      "label": "smoke (screenshot)",
+      "type": "shell",
+      "command": "make smoke",
+      "dependsOn": "build (make)",
+      "problemMatcher": []
+    },
+    {
+      "label": "cmake build",
+      "type": "shell",
+      "command": "cmake -S . -B build -G Ninja && cmake --build build",
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}

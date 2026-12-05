@@ -1,0 +1,32 @@
+{
+  "name": "aqua-fetch",
+  "version": "0.1.0",
+  "description": "Panel de información del sistema con la identidad de Aqua Campanis. Cero dependencias.",
+  "type": "module",
+  "bin": {
+    "aqua-fetch": "bin/aqua-fetch.js"
+  },
+  "scripts": {
+    "start": "node bin/aqua-fetch.js",
+    "test": "node --test",
+    "demo": "node bin/aqua-fetch.js --color"
+  },
+  "keywords": [
+    "cli",
+    "fetch",
+    "neofetch",
+    "system-info",
+    "terminal",
+    "aqua-campanis"
+  ],
+  "author": "Aqua Campanis",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ]
+}

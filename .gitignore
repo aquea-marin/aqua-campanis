@@ -1,0 +1,25 @@
+# salidas de build (solo las de los labs nativos)
+labs/aqua-wave/bin/
+labs/aqua-wave/build/
+labs/aqua-drift/bin/
+labs/aqua-drift/build/
+labs/*/out/
+
+# dependencias
+node_modules/
+
+# objetos y cachés
+*.o
+*.obj
+*.exe
+*.tmp
+.cache/
+compile_commands.json
+
+# récords locales / logs
+aqua-drift.best
+*.log
+
+# sistema
+.DS_Store
+Thumbs.db

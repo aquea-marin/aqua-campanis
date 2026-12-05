@@ -1,0 +1,27 @@
+{
+  "name": "browser-lab",
+  "version": "0.1.0",
+  "description": "Automatización de navegador real con Playwright (Chromium y Firefox), en Node.js. Capturas, comprobaciones, scraping y tests E2E.",
+  "main": "demo.mjs",
+  "scripts": {
+    "test": "node --check demo.mjs",
+    "demo": "node demo.mjs",
+    "browsers": "playwright install chromium firefox"
+  },
+  "keywords": [
+    "playwright",
+    "automation",
+    "e2e",
+    "screenshots",
+    "aqua-campanis"
+  ],
+  "author": "Aqua Campanis",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}
