@@ -28,7 +28,7 @@ web/
 │   ├── favicon.svg · favicon-64.png
 │   └── aqua-campanis-brand.zip
 ├── robots.txt · sitemap.xml · .nojekyll
-├── serve.sh · check.sh
+├── serve.sh · check.sh · publish.sh
 └── README.md
 ```
 
@@ -52,11 +52,19 @@ cualquier servidor:
 python3 -m http.server 8080 -d web
 ```
 
-El sitio ya está preparado para GitHub Pages en
-`https://aquea-marin.github.io/aqua-campanis/` (canonical, `og:image`,
-`twitter:image`, `robots.txt` y `sitemap.xml`). Si cambias de dominio, busca y
-reemplaza esa URL en `index.html`, `robots.txt` y `sitemap.xml`. `.nojekyll`
-evita que Pages procese los archivos con Jekyll.
+El sitio está publicado en
+<https://aquea-marin.github.io/aqua-campanis/> con GitHub Pages. Pages solo
+acepta `/` o `/docs` como carpeta de origen, así que `publish.sh` publica el
+contenido de `web/` en la rama `gh-pages` (raíz del sitio):
+
+```bash
+git add web && git commit -m "web: ..."
+./publish.sh
+```
+
+El script aborta si `web/` tiene cambios sin commitear. Si cambias de dominio,
+busca y reemplaza la URL de Pages en `index.html`, `robots.txt` y
+`sitemap.xml`. `.nojekyll` evita que Pages procese los archivos con Jekyll.
 
 ## Marca de agua
 
