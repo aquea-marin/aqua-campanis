@@ -28,6 +28,7 @@
 
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
+  <script src="js/forge-demo.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -47,6 +48,7 @@
 
       <nav class="nav" id="nav" aria-label="Navegación principal">
         <a href="#proyectos">Proyectos</a>
+        <a href="#demo">Demo</a>
         <a href="#marca">Marca</a>
         <a href="#estudio">Estudio</a>
         <a class="nav-cta" href="#descarga">Descargar</a>
@@ -247,6 +249,51 @@
             <span class="status status-soon">en el horno</span>
           </p>
         </aside>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── DEMO FORGE ───────────────────────── -->
+    <section class="section section-demo" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Prueba en vivo</p>
+          <h2 id="demo-title">Forja tu propio sigilo.</h2>
+          <p class="section-lede">
+            Sin instalar nada. Escribe una semilla y el generador crea el mismo
+            sigilo simétrico que <code>forge</code> en la terminal. Descárgalo como SVG.
+          </p>
+        </header>
+
+        <div class="demo-grid reveal">
+          <div class="demo-controls card">
+            <label class="field">
+              <span>Semilla</span>
+              <input id="forge-seed" type="text" value="aqua campanis" maxlength="48" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="field">
+              <span>Tamaño <output id="forge-size-out">11</output>×<output>11</output></span>
+              <input id="forge-size" type="range" min="7" max="21" step="2" value="11">
+            </label>
+            <label class="field">
+              <span>Paleta</span>
+              <select id="forge-palette">
+                <option value="abyss" selected>abyss · mar profundo</option>
+                <option value="coral">coral · rosa vivo</option>
+                <option value="gold">gold · arena y estrella</option>
+              </select>
+            </label>
+            <p class="demo-meta" id="forge-meta" aria-live="polite"></p>
+            <div class="demo-actions">
+              <button class="btn btn-primary" id="forge-download" type="button">Descargar SVG</button>
+              <button class="btn btn-ghost" id="forge-copy" type="button">Copiar SVG</button>
+            </div>
+            <p class="demo-note">Misma semilla = mismo sigilo. Algoritmo: hash FNV-1a + PRNG determinista + espejo horizontal.</p>
+          </div>
+          <figure class="demo-preview card">
+            <div id="forge-preview" class="forge-preview" aria-label="Vista previa del sigilo" role="img"></div>
+            <figcaption>Generado en tu navegador · 0 dependencias</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 

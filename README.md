@@ -15,6 +15,8 @@ tipografía Fira Sans.
 **Devlog:** [`docs/DEVLOG.md`](docs/DEVLOG.md) ·
 **Contribuir:** [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
+> **Prueba en vivo:** la web incluye un [generador de sigilos Forge](https://aquea-marin.github.io/aqua-campanis/#demo) que corre en el navegador, sin instalar nada.
+
 ## Qué hay aquí
 
 ```text
@@ -91,12 +93,33 @@ Abrir todo en VS Code:
 code ~/prog/aqua-campanis/aqua-campanis.code-workspace
 ```
 
+## Por qué existe
+
+Quería un laboratorio propio: pequeño, bonito y real. Mezclo C++17 (porque me
+obliga a entender memoria, tiempo y render), raylib (juegos sin motor pesado),
+Node (herramientas rápidas) y una estética marina inspirada en *Oshi no Ko*,
+pero sin usar arte oficial.
+
+No es una colección de ejercicios sueltos: es un ecosistema con identidad. El
+objetivo técnico es explorar cosas concretas — render procedural sin assets,
+CLIs sin dependencias, automatización de navegador, y seguridad/privilegios en
+`sentinel` (auditoría con `euid === 0`)— y dejar cada pieza documentada,
+probada y ejecutable. Hacia adelante: más labs, un release etiquetado y una web
+que deje probar cosas sin instalar nada.
+
 ## Estado
 
 - **v0.4 en curso:** licencias, onboarding, CI, roadmap y capa social.
 - Labs y nodos funcionales, con tests y CI en tres frentes.
 - Próximo: primer release etiquetado, Discussions y un GIF jugado a mano.
 - Tareas para empezar: [`docs/GOOD-FIRST-ISSUES.md`](docs/GOOD-FIRST-ISSUES.md).
+
+## Ecosistema
+
+La paleta de Aqua Campanis (`#04121F`, `#2FE0CF`, `#7DF9FF`) y los sigilos de
+`forge` están pensados para salir del repo: temas de terminal/Hyprland/Waybar,
+widgets y assets reutilizables. La dirección va en
+[`ROADMAP.md`](ROADMAP.md).
 
 ## Media
 
@@ -114,7 +137,8 @@ La captura estática está en [`docs/media/aqua-drift.png`](docs/media/aqua-drif
 
 El laboratorio tiene un monorepo de nodos pequeños, cada uno en su carpeta y
 con su propio `node.json`. `core` es la biblioteca compartida; el launcher
-descubre el resto y lo ejecuta desde una sola puerta.
+descubre el resto y lo ejecuta desde una sola puerta. El diagrama y el flujo de
+descubrimiento están en [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ```bash
 cd nodes && npm install && npm test

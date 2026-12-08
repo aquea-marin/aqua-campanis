@@ -29,6 +29,10 @@ versionado semántico adaptado a un laboratorio (`0.MINOR.PARCHE`).
   en X11, Wayland y CI.
 - Script `scripts/seed-github.sh` para crear labels, milestones e issues
   iniciales con dry-run por defecto.
+- `docs/ARCHITECTURE.md` con diagrama Mermaid, descubrimiento de nodos y flujo
+  de un comando.
+- `make record-cli` y `docs/media/aqua-cli.tape` para generar una demo de la
+  terminal con VHS, sin capturar el escritorio.
 
 ### Corregido
 
