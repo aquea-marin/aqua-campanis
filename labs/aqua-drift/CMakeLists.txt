@@ -5,7 +5,8 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# raylib instalado en ~/.local/opt/raylib (PLATFORM=SDL)
+# raylib: primero el local de ~/.local/opt (PLATFORM=SDL); si no está,
+# find_package lo busca en las rutas del sistema (p. ej. /usr).
 list(APPEND CMAKE_PREFIX_PATH "$ENV{HOME}/.local/opt/raylib" "$ENV{HOME}/.local/opt/sdl2")
 find_package(raylib 5.5 REQUIRED)
 

@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cpp:
+    name: C++ · wave + drift
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dependencias del sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake \
+            libgl1-mesa-dev libx11-dev libxrandr-dev libxinerama-dev \
+            libxcursor-dev libxi-dev xvfb
+
+      - name: Caché de raylib 6.2
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.cache/raylib
+          key: raylib-6.2-${{ runner.os }}-${{ runner.arch }}
+
+      - name: Compilar raylib 6.2
+        run: |
+          set -euo pipefail
+          PREFIX="$GITHUB_WORKSPACE/.cache/raylib"
+          if [ ! -f "$PREFIX/lib/libraylib.a" ]; then
+            git clone --depth 1 --branch 6.2 https://github.com/raysan5/raylib.git /tmp/raylib
+            cmake -S /tmp/raylib -B /tmp/raylib/build \
+              -DBUILD_EXAMPLES=OFF \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_INSTALL_PREFIX="$PREFIX"
+            cmake --build /tmp/raylib/build -j"$(nproc)"
+            cmake --install /tmp/raylib/build
+          fi
+          test -f "$PREFIX/include/raylib.h"
+
+      - name: Compilar labs
+        run: make build RAYLIB="$GITHUB_WORKSPACE/.cache/raylib"
+
+      - name: Tests C++
+        run: |
+          make test-wave
+          xvfb-run -a make test-drift RAYLIB="$GITHUB_WORKSPACE/.cache/raylib"
+
+  node:
+    name: Node · fetch + nodes + web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: nodes/package-lock.json
+
+      - name: Instalar dependencias
+        run: make setup
+
+      - name: Tests Node
+        run: |
+          make test-fetch
+          make test-nodes
+          make test-browser
+
+      - name: Comprobar la web
+        run: make test-web
+
+  quality:
+    name: Calidad · formato y sintaxis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar clang-format
+        run: pip install clang-format==23.1.5
+
+      - name: Formato y sintaxis
+        run: make lint

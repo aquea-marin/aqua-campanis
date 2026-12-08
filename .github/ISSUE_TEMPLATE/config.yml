@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Dudas y conversación
+    url: https://github.com/aquea-marin/aqua-campanis/discussions
+    about: Para preguntas abiertas, ideas y mostrar lo que has hecho.
+  - name: Web del proyecto
+    url: https://aquea-marin.github.io/aqua-campanis/
+    about: Proyectos, kit de marca y aviso de proyecto fan no oficial.
+  - name: Antes de contribuir
+    url: https://github.com/aquea-marin/aqua-campanis/blob/master/CONTRIBUTING.md
+    about: Requisitos, make bootstrap, estilo y proceso de PR.

@@ -1,12 +1,19 @@
 # Aqua Campanis
 
+[![CI](https://github.com/aquea-marin/aqua-campanis/actions/workflows/ci.yml/badge.svg)](https://github.com/aquea-marin/aqua-campanis/actions/workflows/ci.yml)
+[![Licencia: MIT](https://img.shields.io/badge/c%C3%B3digo-MIT-2FE0CF.svg)](LICENSE)
+[![Estado: alpha](https://img.shields.io/badge/estado-alpha-FFC96B.svg)](ROADMAP.md)
+
 Identidad visual y laboratorio de proyectos de **Aqua Campanis**, un proyecto
 fan no oficial inspirado en *Oshi no Ko*: estrella de seis puntas, mar y
 tipografía Fira Sans.
 
 ![Banner Aqua Campanis](brand/png/banner-1600x500.png)
 
-**Web del proyecto:** <https://aquea-marin.github.io/aqua-campanis/>
+**Web:** <https://aquea-marin.github.io/aqua-campanis/> ·
+**Roadmap:** [`ROADMAP.md`](ROADMAP.md) ·
+**Devlog:** [`docs/DEVLOG.md`](docs/DEVLOG.md) ·
+**Contribuir:** [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
 ## Qué hay aquí
 
@@ -16,7 +23,8 @@ aqua-campanis/
 │   ├── assets/                # banner y logo originales aportados
 │   ├── svg/ · png/            # emblema, lockups, banners, favicon
 │   ├── dist/                  # ZIP listo para publicar
-│   ├── generate-brand.py      # regenera todo
+│   ├── generate-brand.py      # regenera SVG y PNG
+│   ├── regenerate.sh          # atajo con venv aislado (+ --zip)
 │   ├── preview.html           # vista previa
 │   └── BRAND.md               # paleta, tipografía y reglas de uso
 ├── labs/                      # proyectos reales
@@ -33,12 +41,41 @@ aqua-campanis/
 │   ├── sentinel/              # auditoría del sistema · solo root
 │   └── arcade/                # lanza Aqua Drift
 ├── web/                       # sitio de marca · HTML + CSS + JS
+├── docs/                      # roadmap, devlog, releases y medios
+├── scripts/                   # doctor y grabación de demos
+├── .github/                   # CI, plantillas de issue y PR
 ├── .vscode/                   # tareas y launch configs
 ├── aqua-campanis.code-workspace
+├── Makefile                   # puerta de entrada única
+├── CONTRIBUTING.md · CODE_OF_CONDUCT.md
+├── ROADMAP.md · CHANGELOG.md · COMMUNITY.md
+├── LICENSE · LICENSE-BRAND.md # código MIT · marca reservada
 └── NOTICE.md                  # proyecto fan + marca de agua
 ```
 
 ## Empezar
+
+Requisitos: g++, make, python3, Node.js 20+ y raylib. Compruébalos con
+`make doctor`. Después, todo en un comando:
+
+```bash
+make bootstrap      # deps + build + formato + tests
+make link           # deja el comando aqua en el PATH del usuario
+make run            # Aqua Drift
+make serve          # web en http://localhost:8080
+```
+
+Con `make link`, la CLI funciona desde cualquier carpeta:
+
+```bash
+aqua list
+aqua doctor
+aqua forge "aqua campanis"
+```
+
+`make setup` instala dependencias y compila sin ejecutar tests; `make bootstrap`
+añade el formato y los tests. `make` sin argumentos muestra la ayuda. Si
+prefieres ir proyecto a proyecto:
 
 ```bash
 cd labs/aqua-wave   && make run
@@ -53,6 +90,25 @@ Abrir todo en VS Code:
 ```bash
 code ~/prog/aqua-campanis/aqua-campanis.code-workspace
 ```
+
+## Estado
+
+- **v0.4 en curso:** licencias, onboarding, CI, roadmap y capa social.
+- Labs y nodos funcionales, con tests y CI en tres frentes.
+- Próximo: primer release etiquetado, Discussions y un GIF jugado a mano.
+- Tareas para empezar: [`docs/GOOD-FIRST-ISSUES.md`](docs/GOOD-FIRST-ISSUES.md).
+
+## Media
+
+![Aqua Drift en juego](docs/media/aqua-drift.gif)
+
+Partida real del modo demo, renderizada por el propio juego. Para regenerarla:
+
+```bash
+make record-gif
+```
+
+La captura estática está en [`docs/media/aqua-drift.png`](docs/media/aqua-drift.png).
 
 ## Nodos
 
@@ -122,7 +178,25 @@ Aqua Campanis · proyecto fan no oficial
 - `browser-lab`: al final de cada ejecución y en el README.
 - `nodes`: en la CLI, el Atlas, Forge, Beacon, Sentinel y sus tests.
 
+## Comunidad y proceso
+
+- **Contribuir:** [`CONTRIBUTING.md`](CONTRIBUTING.md) · **Conducta:**
+  [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
+- **Roadmap:** [`ROADMAP.md`](ROADMAP.md) · **Cambios:**
+  [`CHANGELOG.md`](CHANGELOG.md) · **Devlog:** [`docs/DEVLOG.md`](docs/DEVLOG.md)
+- **Tareas para empezar:** [`docs/GOOD-FIRST-ISSUES.md`](docs/GOOD-FIRST-ISSUES.md)
+- **Publicar versión:** [`docs/RELEASING.md`](docs/RELEASING.md)
+- **Canales y chat:** [`COMMUNITY.md`](COMMUNITY.md)
+- **Medios y GIFs:** [`docs/media/`](docs/media/)
+
+La calidad se comprueba con `make check` (lo mismo que CI): formato C++,
+sintaxis JS/shell, tests de los labs, nodos y web.
+
 ## Aviso
 
 Proyecto fan **no oficial**. Inspirado en *Oshi no Ko*; no usa personajes,
 logos ni arte oficial. Ver [`NOTICE.md`](NOTICE.md).
+
+- **Código:** licencia [MIT](LICENSE).
+- **Nombre, emblema y banners:** reservados, ver
+  [`LICENSE-BRAND.md`](LICENSE-BRAND.md).

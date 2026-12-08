@@ -56,11 +56,15 @@ brand/
 │   ├── social-1280x640.png
 │   └── favicon-512.png · favicon-64.png
 ├── preview.html                          # vista previa de todo
-├── generate-brand.py                     # regenera todos los archivos
+├── generate-brand.py                     # regenera SVG y PNG
+├── regenerate.sh                         # atajo con venv aislado (+ --zip)
 └── BRAND.md
 ```
 
-Regenerar: `python3 generate-brand.py` (requiere `pillow` y `cairosvg`).
+Regenerar: `./regenerate.sh` (crea un venv aislado con `cairosvg` y `pillow`,
+sin tocar el Python del sistema). Añade `--zip` para reconstruir además el kit
+descargable en `dist/` y `web/assets/`. Si ya tienes las dependencias, también
+puedes ejecutar directamente `python3 generate-brand.py`.
 
 > **Banner oficial:** es la imagen aportada por el usuario
 > (`assets/banner-source.png`, 1600×500 con transparencia). El generador la

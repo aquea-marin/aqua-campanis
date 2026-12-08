@@ -19,7 +19,9 @@ namespace {
 
 std::atomic_bool g_running{true};
 
-void on_signal(int) { g_running = false; }
+void on_signal(int) {
+    g_running = false;
+}
 
 struct TerminalSize {
     int cols{80};
@@ -36,26 +38,28 @@ TerminalSize terminal_size() {
 
 // Pantalla alternativa + cursor oculto, restaurado siempre al salir.
 class ScreenGuard {
-public:
+  public:
     explicit ScreenGuard(bool enabled) : enabled_(enabled) {
-        if (!enabled_) return;
+        if (!enabled_)
+            return;
         std::fputs("\x1b[?1049h\x1b[?25l\x1b[2J", stdout);
         std::fflush(stdout);
     }
     ~ScreenGuard() {
-        if (!enabled_) return;
+        if (!enabled_)
+            return;
         std::fputs("\x1b[0m\x1b[?25h\x1b[?1049l", stdout);
         std::fflush(stdout);
     }
     ScreenGuard(const ScreenGuard&) = delete;
     ScreenGuard& operator=(const ScreenGuard&) = delete;
 
-private:
+  private:
     bool enabled_;
 };
 
 struct Options {
-    int frames{-1};        // -1 = infinito
+    int frames{-1}; // -1 = infinito
     bool color{true};
     int fps{30};
 };
@@ -70,16 +74,16 @@ Options parse_args(int argc, char** argv) {
         } else if (std::strcmp(argv[i], "--no-color") == 0) {
             opt.color = false;
         } else if (std::strcmp(argv[i], "--help") == 0 || std::strcmp(argv[i], "-h") == 0) {
-            std::puts(
-                "aqua-wave — ondas en la terminal\n\n"
-                "  --frames N    número de fotogramas y salir\n"
-                "  --fps N       fotogramas por segundo (por defecto 30)\n"
-                "  --no-color    sin ANSI (para logs o tests)\n"
-                "  -h, --help    esta ayuda\n");
+            std::puts("aqua-wave — ondas en la terminal\n\n"
+                      "  --frames N    número de fotogramas y salir\n"
+                      "  --fps N       fotogramas por segundo (por defecto 30)\n"
+                      "  --no-color    sin ANSI (para logs o tests)\n"
+                      "  -h, --help    esta ayuda\n");
             std::exit(0);
         }
     }
-    if (opt.fps <= 0 || opt.fps > 240) opt.fps = 30;
+    if (opt.fps <= 0 || opt.fps > 240)
+        opt.fps = 30;
     return opt;
 }
 
@@ -118,31 +122,41 @@ void draw_frame(float t, const Options& opt, const TerminalSize& size) {
     const float cx = w * 0.5f;
     const float cy = h * 0.45f;
 
-    static const char ramp[] = " .:-=++*##%%@@";  // 14 niveles
-    constexpr int ramp_n = sizeof(ramp) - 1;      // sin '\0'
+    static const char ramp[] = " .:-=++*##%%@@"; // 14 niveles
+    constexpr int ramp_n = sizeof(ramp) - 1;     // sin '\0'
 
     std::string out;
     out.reserve(static_cast<size_t>(w) * h * 24 + 256);
-    if (opt.color) out += "\x1b[H";
+    if (opt.color)
+        out += "\x1b[H";
 
     // Cabecera: se acorta en terminales estrechas para no romper el layout.
     std::string title = "AQUA CAMPANIS  ·  aqua-wave";
     std::string note = "  ·  proyecto fan no oficial";
-    if (w < 30) title = "aqua-wave";
-    if (w < 58) note.clear();
-    if (static_cast<int>(title.size()) > w) title.resize(static_cast<size_t>(w));
+    if (w < 30)
+        title = "aqua-wave";
+    if (w < 58)
+        note.clear();
+    if (static_cast<int>(title.size()) > w)
+        title.resize(static_cast<size_t>(w));
 
-    if (opt.color) out += "\x1b[38;2;125;249;255m";
+    if (opt.color)
+        out += "\x1b[38;2;125;249;255m";
     out += title;
-    if (opt.color) out += "\x1b[0m";
+    if (opt.color)
+        out += "\x1b[0m";
     if (!note.empty()) {
-        if (opt.color) out += "\x1b[2m";
+        if (opt.color)
+            out += "\x1b[2m";
         out += note;
-        if (opt.color) out += "\x1b[0m";
+        if (opt.color)
+            out += "\x1b[0m";
     }
-    if (opt.color) out += "\x1b[K";
+    if (opt.color)
+        out += "\x1b[K";
     out += '\n';
-    if (opt.color) out += "\x1b[K";
+    if (opt.color)
+        out += "\x1b[K";
     out += '\n';
 
     for (int y = 0; y < h; ++y) {
@@ -162,14 +176,16 @@ void draw_frame(float t, const Options& opt, const TerminalSize& size) {
             }
             out += ramp[idx];
         }
-        if (opt.color) out += "\x1b[0m\x1b[K";
-        if (y + 1 < h) out += '\n';
+        if (opt.color)
+            out += "\x1b[0m\x1b[K";
+        if (y + 1 < h)
+            out += '\n';
     }
     std::fwrite(out.data(), 1, out.size(), stdout);
     std::fflush(stdout);
 }
 
-}  // namespace
+} // namespace
 
 int main(int argc, char** argv) {
     const Options opt = parse_args(argc, argv);
@@ -187,13 +203,16 @@ int main(int argc, char** argv) {
     int frame = 0;
 
     while (g_running && (opt.frames < 0 || frame < opt.frames)) {
-        const float t = std::chrono::duration<float>(std::chrono::steady_clock::now() - start).count();
+        const float t =
+            std::chrono::duration<float>(std::chrono::steady_clock::now() - start).count();
         draw_frame(t, opt, terminal_size());
         ++frame;
-        if (opt.frames >= 0) continue;  // modo test: sin esperas
+        if (opt.frames >= 0)
+            continue; // modo test: sin esperas
         next_frame += frame_time;
         const auto now = std::chrono::steady_clock::now();
-        if (now > next_frame + frame_time * 5) next_frame = now;  // tras suspensión
+        if (now > next_frame + frame_time * 5)
+            next_frame = now; // tras suspensión
         std::this_thread::sleep_until(next_frame);
     }
 

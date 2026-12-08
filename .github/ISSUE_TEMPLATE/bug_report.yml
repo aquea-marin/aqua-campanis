@@ -1,0 +1,87 @@
+name: Bug
+description: Algo no compila, falla o se comporta raro.
+title: "bug: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportar. Antes de enviar, prueba `make doctor` y busca si
+        ya existe un issue. No incluyas tokens, rutas privadas ni datos personales.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: Qué ocurre
+      description: Describe el fallo en una o dos frases.
+      placeholder: Al pulsar ESC en Aqua Drift, el récord se guarda como 0.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      placeholder: |
+        1. make bootstrap
+        2. make run
+        3. Consigue 120 puntos
+        4. Pulsa ESC
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado
+      placeholder: El récord debería conservar los 120 puntos.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - aqua-wave
+        - aqua-drift
+        - aqua-fetch
+        - browser-lab
+        - nodes
+        - web
+        - build / CI
+        - documentación
+        - otro
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Entorno
+      description: Salida de `make doctor` o datos equivalentes.
+      placeholder: |
+        Manjaro Linux · g++ 16.2 · raylib 6.2 · Node 22 · Wayland
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs o captura
+      description: Pega el error completo o arrastra una imagen.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Comprobaciones
+      options:
+        - label: He buscado issues duplicados.
+          required: true
+        - label: He probado con la última versión de `main`.
+          required: true
+        - label: No incluyo secretos ni datos personales.
+          required: true

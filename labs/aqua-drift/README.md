@@ -24,6 +24,17 @@ make smoke      # 150 frames + captura en out/smoke.png (test sin jugar)
 make test       # alias de make smoke
 ```
 
+## Modo demo y grabación
+
+```bash
+./bin/aqua-drift --demo                      # piloto automático, sin teclado
+./bin/aqua-drift --frames /tmp/f --seconds 8 # 240 fotogramas para un GIF
+```
+
+`--demo` conduce la partida solo (busca burbujas y esquiva medusas) y no guarda
+récords. `--frames` usa ese modo y guarda `frame-0000.png`… para montar vídeo o
+GIF con `ffmpeg`; es lo que hace `make record-gif` desde la raíz.
+
 Con CMake:
 
 ```bash
@@ -32,21 +43,21 @@ cmake --build build
 ./build/bin/aqua-drift
 ```
 
-## Dependencias (ya instaladas en este equipo)
+## Dependencias
 
-| Pieza | Ruta |
-|---|---|
-| raylib 6.2 (estático, backend SDL) | `~/.local/opt/raylib` |
-| Cabeceras SDL2 2.32 | `~/.local/opt/sdl2/include` |
-| SDL2 runtime | `/lib/x86_64-linux-gnu/libSDL2-2.0.so.0` |
+El `Makefile` detecta raylib automáticamente:
 
-No hace falta `sudo`: todo vive en `~/.local/opt`.
+- **raylib local** en `~/.local/opt/raylib` (build estático con backend SDL), o
+- **raylib del sistema** vía `pkg-config` (paquete `raylib`, p. ej. en Manjaro/Arch).
+
+También puedes forzar una ruta con `make RAYLIB=/ruta/a/raylib SDL2=/ruta/a/sdl2`.
+No hace falta `sudo` para compilar.
 
 ## Estructura
 
 ```
 aqua-drift/
-├── src/main.cpp     # juego completo (~450 líneas)
+├── src/main.cpp     # juego completo, sin assets externos
 ├── Makefile
 ├── CMakeLists.txt
 └── bin/             # ejecutable (ignorado por git)

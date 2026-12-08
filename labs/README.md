@@ -13,21 +13,34 @@ independiente, compilable y con su propio README.
 | [`aqua-fetch`](aqua-fetch/) | Node 26 · ESM · cero dependencias | ✅ 7 tests |
 | [`browser-lab`](browser-lab/) | Node 26 + Playwright (Chromium/Firefox) | ✅ capturas + auditoría |
 
-## Toolchain instalada (sin sudo)
+## Toolchain probada
 
 | Herramienta | Versión | Ubicación |
 |---|---|---|
-| g++ | 11.4 | `/usr/bin/g++` |
-| make | 4.3 | `/usr/bin/make` |
-| cmake | 4.5.1 | `~/.local/bin/cmake` |
+| g++ | 16.2.1 | `/usr/bin/g++` |
+| make | 4.4.1 | `/usr/bin/make` |
+| cmake | 4.5.0 | `~/.local/bin/cmake` |
 | ninja | 1.13 | `~/.local/bin/ninja` |
 | VS Code | 1.149 | `~/.local/bin/code` |
-| raylib | 6.2 | `~/.local/opt/raylib` |
-| SDL2 (cabeceras) | 2.32.10 | `~/.local/opt/sdl2` |
-| Node.js | 26.14 | `~/.local/opt/node` |
+| raylib | 6.2 | sistema (`pkg-config`) o `~/.local/opt/raylib` |
+| SDL2 (cabeceras) | 2.32.10 | `~/.local/opt/sdl2` (opcional) |
+| Node.js | 22.23.5 | `~/.local/opt/node` |
 | Playwright | última | `~/prog/aqua-campanis/labs/browser-lab` |
 
+Las versiones son las del equipo de desarrollo; el CI usa Ubuntu con raylib
+6.2 compilada desde fuente. `make doctor` comprueba lo esencial en tu máquina.
+
 ## Uso rápido
+
+Desde la raíz del repositorio:
+
+```bash
+make bootstrap    # deps + build + formato + tests
+make build        # solo los labs nativos
+make test         # todos los tests
+```
+
+O proyecto a proyecto:
 
 ```bash
 cd aqua-wave && make run          # ondas en la terminal

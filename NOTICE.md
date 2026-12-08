@@ -12,6 +12,19 @@ Está inspirado en el universo de *Oshi no Ko*, pero:
   original y se genera con `brand/generate-brand.py`, salvo las imágenes
   aportadas por el autor del proyecto (`brand/assets/`).
 
+## Licencia
+
+| Qué | Licencia | Documento |
+|---|---|---|
+| Código fuente | MIT | [`LICENSE`](LICENSE) |
+| Nombre, emblema, banners e identidad visual | Reservados | [`LICENSE-BRAND.md`](LICENSE-BRAND.md) |
+| Imágenes de `brand/assets/` | Derechos de su autor | [`LICENSE-BRAND.md`](LICENSE-BRAND.md) |
+| Materiales de terceros | Sus respectivas licencias | Este aviso |
+
+En resumen: puedes usar, estudiar y redistribuir el código con la licencia MIT.
+La marca no se cede con esa licencia; para usos comerciales o modificaciones
+del emblema necesitas permiso.
+
 ## Marca de agua
 
 Los proyectos nuevos del laboratorio muestran, de forma visible y discreta:
@@ -26,14 +39,7 @@ Aqua Campanis · proyecto fan no oficial
 | `labs/aqua-drift` | esquina inferior derecha del juego |
 | `labs/aqua-fetch` | pie del panel y campo `watermark` del JSON |
 | `labs/browser-lab` | final de cada ejecución |
+| `nodes` | CLI, Atlas, Forge, Beacon, Sentinel y tests |
 
 La marca de agua no debe eliminarse de las builds publicadas. Es parte de la
 identidad del proyecto y del aviso de fan project.
-
-## Licencia
-
-- El **código** de cada proyecto se publica bajo MIT (ver `LICENSE` cuando
-  exista).
-- El **nombre, emblema y banners** de Aqua Campanis no se ceden con esa
-  licencia; quedan reservados a sus autores.
-- Las imágenes aportadas por el usuario conservan sus derechos originales.

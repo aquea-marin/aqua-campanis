@@ -4,6 +4,9 @@
   "private": true,
   "description": "Monorepo de nodos y bibliotecas de Aqua Campanis",
   "type": "module",
+  "bin": {
+    "aqua": "launcher/bin/aqua.js"
+  },
   "workspaces": [
     "core",
     "launcher",

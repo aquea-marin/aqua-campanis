@@ -1,0 +1,88 @@
+name: Funcionalidad
+description: Propón una mejora, un lab nuevo o una tarea de roadmap.
+title: "feat: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Las propuestas pequeñas y con criterio de aceptación claro avanzan
+        mucho más rápido. Revisa antes `ROADMAP.md` y los issues abiertos.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qué problema resuelve
+      description: Describe la necesidad, no solo la solución.
+      placeholder: Quiero que el juego se pueda probar solo en CI para detectar regresiones visuales.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta
+      description: Qué harías, dónde y con qué alcance.
+      placeholder: Añadir `--demo` a Aqua Drift y capturar 3 frames en el test de humo.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterio de aceptación
+      description: Cómo sabremos que está hecho.
+      placeholder: |
+        - `make test` sigue en verde.
+        - El demo no necesita ratón.
+        - Se genera `out/demo.png`.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - aqua-wave
+        - aqua-drift
+        - aqua-fetch
+        - browser-lab
+        - nodes
+        - web
+        - build / CI
+        - documentación
+        - comunidad
+        - otro
+    validations:
+      required: true
+
+  - type: dropdown
+    id: size
+    attributes:
+      label: Tamaño estimado
+      options:
+        - Pequeño (menos de 1 hora)
+        - Medio (una tarde)
+        - Grande (varios días)
+        - No lo sé
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      description: Opcional, pero ayuda a decidir.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Comprobaciones
+      options:
+        - label: He revisado el roadmap y los issues abiertos.
+          required: true
+        - label: La propuesta respeta la licencia de marca y el aviso fan.
+          required: true

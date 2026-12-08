@@ -1,0 +1,21 @@
+# Estilo común del C++ de Aqua Campanis.
+# Cercano a LLVM, pero con 4 espacios, 100 columnas y sin reordenar includes
+# (raylib y las cabeceras del sistema se incluyen en un orden deliberado).
+BasedOnStyle: LLVM
+Language: Cpp
+Standard: c++17
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 100
+PointerAlignment: Left
+ReferenceAlignment: Left
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+BreakBeforeBraces: Attach
+SortIncludes: false
+IncludeBlocks: Preserve
+SpaceAfterCStyleCast: false
+SpaceBeforeParens: ControlStatements
+SpacesInSquareBrackets: false
