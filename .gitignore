@@ -19,6 +19,7 @@ compile_commands.json
 
 # récords locales / logs
 aqua-drift.best
+docs/media/*.mp4
 *.log
 
 # sistema

@@ -27,7 +27,7 @@ SH_SOURCES := $(shell find . -type f -name '*.sh' \
 
 .PHONY: help bootstrap setup setup-node link unlink build build-wave build-drift test test-wave test-drift \
 	test-fetch test-nodes test-browser test-web lint format format-check lint-js lint-sh \
-	lint-links check run serve doctor record-gif seed-github clean
+	lint-links check run serve doctor record-gif record-cli seed-github clean
 
 help:
 	@printf '\nAqua Campanis · laboratorio\n\n'
@@ -43,6 +43,7 @@ help:
 	@printf '  make format      aplica clang-format al C++\n'
 	@printf '  make doctor      comprueba el entorno\n'
 	@printf '  make record-gif  graba una demo de Aqua Drift en GIF\n'
+	@printf '  make record-cli  graba la CLI aqua con VHS (necesita vhs)\n'
 	@printf '  make seed-github crea labels/milestones/issues (dry-run)\n'
 	@printf '  make clean       borra artefactos de build\n\n'
 
@@ -170,6 +171,23 @@ doctor:
 
 record-gif:
 	@./scripts/record-gif.sh
+
+record-cli:
+	@command -v vhs >/dev/null 2>&1 || { \
+		printf 'Falta vhs. Instálalo con: sudo pacman -S --needed vhs\n' >&2; \
+		exit 1; }
+	@command -v ffmpeg >/dev/null 2>&1 || { \
+		printf 'Falta ffmpeg. Instálalo con: sudo pacman -S --needed ffmpeg\n' >&2; \
+		exit 1; }
+	@command -v aqua >/dev/null 2>&1 || { \
+		printf 'Falta aqua en PATH. Ejecuta antes: make link\n' >&2; \
+		exit 1; }
+	@vhs docs/media/aqua-cli.tape
+	@ffmpeg -y -v error -i docs/media/aqua-cli.mp4 \
+		-vf "fps=10,split[s0][s1];[s0]palettegen=max_colors=192:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=3" \
+		-loop 0 docs/media/aqua-cli.gif
+	@rm -f docs/media/aqua-cli.mp4
+	@printf 'GIF: docs/media/aqua-cli.gif\n'
 
 clean:
 	@$(MAKE) -C labs/aqua-wave clean

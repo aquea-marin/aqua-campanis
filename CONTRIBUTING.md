@@ -70,6 +70,42 @@ Cada lab tiene su propio README con controles, build y tests. Si añades un lab,
 crea también su `Makefile`, su `CMakeLists.txt` si es C++, y enlázalo en
 `labs/README.md` y en el `Makefile` raíz.
 
+## Añadir un nodo
+
+El launcher descubre los nodos solos: no hay una lista central que editar.
+
+1. Crea `nodes/<id>/` con un `id` en minúsculas (`^[a-z][a-z0-9-]*$`) y único.
+2. Copia la estructura de otro nodo: `package.json` con
+   `"name": "@aqua/<id>"`, `"private": true`, `"type": "module"` y
+   `@aqua/core` como dependencia.
+3. Añade la carpeta a `workspaces` en `nodes/package.json` y ejecuta
+   `npm install` dentro de `nodes/`.
+4. Escribe `node.json`:
+   ```json
+   {
+     "id": "mi-nodo",
+     "name": "Mi nodo",
+     "summary": "Qué hace en una frase.",
+     "kind": "tool",
+     "entry": "bin/mi-nodo.js",
+     "runtime": "node",
+     "deps": ["core"],
+     "tags": ["utilidad"]
+   }
+   ```
+   `kind` es `library`, `tool`, `service`, `admin` o `runner`. Los nodos
+   ejecutables necesitan `entry`; para algo que no sea Node usa
+   `runtime: "exec"` y un array `exec`. Un nodo `admin` debe declarar
+   `admin: true` y solo se ejecuta con root real (`euid === 0`).
+5. Añade tests con `node --test` y un README corto.
+6. La salida visible debe incluir la marca de agua
+   `Aqua Campanis · proyecto fan no oficial`, igual que el resto del
+   laboratorio. No la quites de las builds publicadas.
+7. Comprueba `cd nodes && npm test` y `aqua list` antes de abrir el PR.
+
+Si el nodo necesita una dependencia nueva, justifícala en el PR: el monorepo
+funciona sin dependencias externas salvo las de desarrollo.
+
 ## Estilo
 
 ### C++

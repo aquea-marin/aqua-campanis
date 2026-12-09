@@ -133,6 +133,15 @@ make record-gif
 
 La captura estática está en [`docs/media/aqua-drift.png`](docs/media/aqua-drift.png).
 
+La CLI también tiene demo propia: `aqua list`, `aqua info`, `aqua forge` y
+`aqua doctor` en una sola toma.
+
+![Demo de la CLI aqua](docs/media/aqua-cli.gif)
+
+```bash
+make record-cli
+```
+
 ## Nodos
 
 El laboratorio tiene un monorepo de nodos pequeños, cada uno en su carpeta y

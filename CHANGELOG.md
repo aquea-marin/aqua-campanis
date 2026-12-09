@@ -36,8 +36,10 @@ versionado semántico adaptado a un laboratorio (`0.MINOR.PARCHE`).
 
 ### Corregido
 
-- El test de humo de `aqua-drift` desactiva vsync, fuerza X11 (XWayland) y
-  tiene timeout: ya no puede colgarse ni en CI.
+- La demo de la CLI ya no se trunca: VHS graba un MP4 a 10 fps y `ffmpeg` monta
+  el GIF final, así se conserva la duración real en terminales grandes.
+- El test de humo de `aqua-drift` usa ventana oculta, sin vsync y con timeout:
+  10 de 10 ejecuciones seguidas terminan en ~1,7 s sin depender del compositor.
 - `make doctor` muestra bien la sesión gráfica cuando hay X11 y Wayland.
 
 ### Cambiado

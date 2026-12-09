@@ -514,9 +514,14 @@ int main(int argc, char** argv) {
     }
     recordSeconds = std::clamp(recordSeconds, 1, 60);
 
-    SetConfigFlags(FLAG_MSAA_4X_HINT | ((smoke || record) ? 0 : FLAG_VSYNC_HINT));
+    unsigned int windowFlags = FLAG_MSAA_4X_HINT;
+    if (smoke)
+        windowFlags |= FLAG_WINDOW_HIDDEN; // sin compositor de por medio
+    if (!smoke && !record)
+        windowFlags |= FLAG_VSYNC_HINT;
+    SetConfigFlags(windowFlags);
     InitWindow(kWidth, kHeight, "Aqua Campanis · Aqua Drift");
-    SetTargetFPS(record ? 0 : 60);
+    SetTargetFPS(record || smoke ? 0 : 60);
 
     Game game;
     load_best(game);
