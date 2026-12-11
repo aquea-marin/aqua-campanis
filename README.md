@@ -17,6 +17,18 @@ tipografía Fira Sans.
 
 > **Prueba en vivo:** la web incluye un [generador de sigilos Forge](https://aquea-marin.github.io/aqua-campanis/#demo) que corre en el navegador, sin instalar nada.
 
+
+
+## Juegos (Zombie Chapuza) — descarga directa (BETA)
+
+> **BETA**: prototipos jugables. Pueden tener bugs.
+
+Descarga el pack completo (6 juegos, Linux x86_64) desde `assets/juegos/`:
+- [ZIP portable](assets/juegos/zombie-chapuza-juegos-linux-x86_64.zip)
+- [DEB (Debian/Ubuntu)](assets/juegos/zombie-chapuza-juegos_1.0.0_amd64.deb)
+- [Capturas + instrucciones](assets/juegos/README.md)
+
+![Zombie Chapuza](assets/juegos/zombie-chapuza.gif)
 ## Qué hay aquí
 
 ```text
@@ -143,6 +155,34 @@ make record-cli
 ```
 
 ## Nodos
+
+## CLI / paquetes npm (automatizado)
+
+El monorepo `nodes/` se publica como paquetes npm (CLI `aqua` + nodos). La publicación está automatizada con GitHub Actions:
+
+- `.github/workflows/nodes-ci.yml`: CI (Node 20/22) en pushes/PRs que tocan `nodes/` (instala, testea, `npm pack --dry-run`).
+- `.github/workflows/publish-cli.yml`: publica a npm al pushear un tag `v*` (o manual con *dry run*).
+- `.github/dependabot.yml`: mantiene actualizadas dependencias npm y GitHub Actions.
+
+Instalación local (desde el repo):
+
+```sh
+make setup            # instala dependencias (npm ci en nodes/)
+make link             # enlaza el CLI `aqua` en ~/.local/bin
+aqua --help
+```
+
+Publicar una release (mantenedor):
+
+```sh
+# 1) subir versiones en nodes/*/package.json (misma versión) y commitear
+# 2) crear tag y empujar
+git tag v0.1.1
+git push origin v0.1.1
+```
+
+Requiere el secreto `NPM_TOKEN` en GitHub (con permiso de publicar `@aqua/*` y `aqua-campanis`). El workflow usa provenance (`id-token: write`).
+
 
 El laboratorio tiene un monorepo de nodos pequeños, cada uno en su carpeta y
 con su propio `node.json`. `core` es la biblioteca compartida; el launcher
