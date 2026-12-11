@@ -28,7 +28,7 @@ jobs:
             libxcursor-dev libxi-dev xvfb
 
       - name: Caché de raylib 6.2
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ github.workspace }}/.cache/raylib
           key: raylib-6.2-${{ runner.os }}-${{ runner.arch }}
