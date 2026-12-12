@@ -19,16 +19,47 @@ tipografía Fira Sans.
 
 
 
-## Juegos (Zombie Chapuza) — descarga directa (BETA)
+## Juegos (Zombies Chapuza Saga) — descarga / código (BETA)
 
 > **BETA**: prototipos jugables. Pueden tener bugs.
 
-Descarga el pack completo (6 juegos, Linux x86_64) desde `assets/juegos/`:
-- [ZIP portable](assets/juegos/zombie-chapuza-juegos-linux-x86_64.zip)
-- [DEB (Debian/Ubuntu)](assets/juegos/zombie-chapuza-juegos_1.0.0_amd64.deb)
-- [Capturas + instrucciones](assets/juegos/README.md)
+**Repo (todo en uno, recomendado):** https://github.com/aquea-marin/zombies-chapuza-saga
+```bash
+git clone https://github.com/aquea-marin/zombies-chapuza-saga.git
+cd zombies-chapuza-saga
+./install.sh        # comprueba requisitos; si falta algo pregunta: "¿Te las instalo? [Y/n]"
+./jugar.sh
+```
 
-![Zombie Chapuza](assets/juegos/zombie-chapuza.gif)
+Descarga pack listo (6 juegos, Linux x86_64) desde `assets/juegos/`:
+- [ZIP portable](assets/juegos/zombie-chapuza-juegos-linux-x86_64.zip)
+- [DEB (Debian/Ubuntu)](assets/juegos/zombie-chapuza-saga_0.1.0_amd64.deb)
+
+Incluye: Zombie Chapuza 1, 2 Noche Súper, 3 Furgoneta, 4 Techo, 5 Laboratorio, 6 Última Parada.
+
+### Instalación / requisitos (juegos)
+Requisitos básicos: `g++` (C++20), `make`, `pkg-config`, `raylib`.
+El instalador (`./install.sh`) detecta lo que falta y pregunta antes de instalar.
+
+Manual:
+```bash
+# Arch / Manjaro
+sudo pacman -S --needed base-devel pkgconf raylib
+# Debian / Ubuntu
+sudo apt-get install -y build-essential pkg-config libraylib-dev
+# Fedora
+sudo dnf install -y gcc-c++ make pkgconf-pkg-config raylib-devel
+```
+
+### Controles
+`WASD` mover · Mouse apuntar · Click disparar · `R` recargar · `G` granada · `ESC` salir/pausa.
+
+### Capturas (solo gameplay)
+| | | |
+|---|---|---|
+| ![1](assets/juegos/zombie-chapuza.gif) | ![2](assets/juegos/zombie-chapuza-2-noche-super.gif) | ![3](assets/juegos/zombie-chapuza-3-furgoneta.gif) |
+| ![4](assets/juegos/zombie-chapuza-4-techo.gif) | ![5](assets/juegos/zombie-chapuza-5-laboratorio.gif) | ![6](assets/juegos/zombie-chapuza-6-ultima-parada.gif) |
+
 ## Labs nuevos (más allá de terminal/juegos)
 
 - `labs/aqua-focus/` — web estática de Pomodoro (productividad/estudio) con estética Aqua.
@@ -36,6 +67,20 @@ Descarga el pack completo (6 juegos, Linux x86_64) desde `assets/juegos/`:
 
 Abre los HTML o usa `make serve` y visita `/labs/aqua-focus/` o `/labs/aqua-breathe/`.
 
+## Instalar (clonar y listo)
+```bash
+git clone https://github.com/aquea-marin/aqua-campanis.git
+cd aqua-campanis
+./install.sh
+```
+Requisitos básicos: `git make g++ python3 node npm` (+ `raylib` opcional para aqua-drift).  
+Si falta algo: `Te faltó X cosas. ¿Te las instalo? [Y/n]` (auto-detecta pacman/apt/dnf).
+
+## Clonar (manual)
+```bash
+git clone https://github.com/aquea-marin/aqua-campanis.git
+cd aqua-campanis
+```
 ## Qué hay aquí
 
 ```text
