@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aqua Focus — Pomodoro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">AQUA CAMPANIS · LAB</p>
+    <h1>Aqua <span>Focus</span></h1>
+    <p class="sub">Pomodoro simple para estudiar/programar. Sin cuentas, sin rastreo.</p>
+    <div class="timer" id="timer">25:00</div>
+    <p class="mode" id="mode">Enfoque</p>
+    <div class="controls">
+      <button id="start">Iniciar</button>
+      <button id="pause" class="ghost">Pausa</button>
+      <button id="reset" class="ghost">Reset</button>
+    </div>
+    <div class="presets">
+      <button data-f="25" data-b="5" class="pill active">25/5</button>
+      <button data-f="50" data-b="10" class="pill">50/10</button>
+      <button data-f="15" data-b="3" class="pill">15/3</button>
+    </div>
+    <p class="hint">Tip: trabaja en una sola cosa hasta que termine el ciclo.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

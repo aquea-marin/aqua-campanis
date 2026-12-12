@@ -1,0 +1,16 @@
+:root{--bg:#0b0f14;--panel:#121826;--aqua:#2fe0cf;--pink:#ff7ac8;--text:#e8f0f7;--muted:#9fb0c0;}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(1200px 600px at 10% -10%,#1a3a4a33,transparent),var(--bg);color:var(--text);font:16px/1.5 "Fira Sans",system-ui,sans-serif}
+.card{width:min(560px,92vw);background:linear-gradient(180deg,#182235,#121826);border:1px solid #2fe0cf33;border-radius:24px;padding:32px 28px;text-align:center;box-shadow:0 20px 60px #0008}
+.eyebrow{letter-spacing:.22em;color:var(--aqua);font-size:12px;margin:0 0 8px}
+h1{margin:0;font-size:42px} h1 span{color:var(--aqua)}
+.sub{color:var(--muted);margin:8px 0 18px}
+.timer{font-size:84px;font-weight:700;letter-spacing:2px;margin:10px 0;color:#fff;text-shadow:0 0 30px #2fe0cf33}
+.mode{margin:0 0 18px;color:var(--pink);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button{background:var(--aqua);color:#06201d;border:0;padding:12px 20px;border-radius:12px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--text);border:1px solid #ffffff2a}
+button:hover{filter:brightness(1.06)}
+.presets{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.pill{padding:8px 14px;border-radius:999px;font-size:13px;background:#ffffff10;color:var(--muted);border:1px solid #ffffff1a}
+.pill.active{background:#2fe0cf22;color:var(--aqua);border-color:#2fe0cf55}
+.hint{margin-top:20px;color:var(--muted);font-size:13px}
