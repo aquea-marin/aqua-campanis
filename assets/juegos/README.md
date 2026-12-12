@@ -53,26 +53,12 @@ zombie-chapuza-pack
 ### 1) Zombie Chapuza (original)
 ![Zombie Chapuza](zombie-chapuza.gif)
 
-### 2) Noche Súper
-![Noche Super](zombie-chapuza-2-noche-super.gif)
-
 ### 3) Furgoneta
 ![Furgoneta](zombie-chapuza-3-furgoneta.gif)
 
 ### 4) Techo
 ![Techo](zombie-chapuza-4-techo.gif)
 
-### 5) Laboratorio
-![Laboratorio](zombie-chapuza-5-laboratorio.gif)
-
-### 6) Última Parada
-![Ultima Parada](zombie-chapuza-6-ultima-parada.gif)
-
 ## Código fuente
 
-- https://github.com/aquea-marin/zombie-chapuza
-- https://github.com/aquea-marin/zombie-chapuza-2-noche-super
-- https://github.com/aquea-marin/zombie-chapuza-3-furgoneta
-- https://github.com/aquea-marin/zombie-chapuza-4-techo
-- https://github.com/aquea-marin/zombie-chapuza-5-laboratorio
-- https://github.com/aquea-marin/zombie-chapuza-6-ultima-parada
+- Saga unificada (recomendada): https://github.com/aquea-marin/zombies-chapuza-saga

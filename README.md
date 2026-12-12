@@ -57,8 +57,8 @@ sudo dnf install -y gcc-c++ make pkgconf-pkg-config raylib-devel
 ### Capturas (solo gameplay)
 | | | |
 |---|---|---|
-| ![1](assets/juegos/zombie-chapuza.gif) | ![2](assets/juegos/zombie-chapuza-2-noche-super.gif) | ![3](assets/juegos/zombie-chapuza-3-furgoneta.gif) |
-| ![4](assets/juegos/zombie-chapuza-4-techo.gif) | ![5](assets/juegos/zombie-chapuza-5-laboratorio.gif) | ![6](assets/juegos/zombie-chapuza-6-ultima-parada.gif) |
+| ![1](assets/juegos/zombie-chapuza.gif) | ![3](assets/juegos/zombie-chapuza-3-furgoneta.gif) | ![4](assets/juegos/zombie-chapuza-4-techo.gif) |
+
 
 ## Labs nuevos (más allá de terminal/juegos)
 
