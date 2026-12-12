@@ -31,7 +31,10 @@ Descarga el pack completo (6 juegos, Linux x86_64) desde `assets/juegos/`:
 ![Zombie Chapuza](assets/juegos/zombie-chapuza.gif)
 ## Labs nuevos (más allá de terminal/juegos)
 
-- `labs/aqua-focus/` — web estática de Pomodoro (productividad/estudio) con estética Aqua. Abre `labs/aqua-focus/index.html` o usa `make serve`.
+- `labs/aqua-focus/` — web estática de Pomodoro (productividad/estudio) con estética Aqua.
+- `labs/aqua-breathe/` — ejercicio de respiración guiado (bienestar), 100% local.
+
+Abre los HTML o usa `make serve` y visita `/labs/aqua-focus/` o `/labs/aqua-breathe/`.
 
 ## Qué hay aquí
 
