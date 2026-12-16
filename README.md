@@ -1,3 +1,6 @@
+**Idiomas / Languages / Langues:** [Español](README.md) · [English](README.en.md) · [Français](README.fr.md)
+
+---
 # Aqua Campanis
 
 [![CI](https://github.com/aquea-marin/aqua-campanis/actions/workflows/ci.yml/badge.svg)](https://github.com/aquea-marin/aqua-campanis/actions/workflows/ci.yml)
